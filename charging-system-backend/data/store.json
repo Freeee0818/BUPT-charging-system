@@ -1,0 +1,166 @@
+{
+  "cars": {
+    "EV-1024": {
+      "car_id": "EV-1024",
+      "username": "默认车主",
+      "battery_capacity": 60,
+      "password": "123456",
+      "created_at": "2026-06-10T22:01:34.372965"
+    },
+    "EV-1025": {
+      "car_id": "EV-1025",
+      "username": "演示车主1025",
+      "battery_capacity": 60,
+      "password": "1",
+      "created_at": "2026-06-10T22:01:34.372965"
+    },
+    "EV-1026": {
+      "car_id": "EV-1026",
+      "username": "演示车主1026",
+      "battery_capacity": 60,
+      "password": "1",
+      "created_at": "2026-06-10T22:01:34.372965"
+    },
+    "EV-1027": {
+      "car_id": "EV-1027",
+      "username": "演示车主1027",
+      "battery_capacity": 60,
+      "password": "1",
+      "created_at": "2026-06-10T22:01:34.372965"
+    },
+    "EV-1028": {
+      "car_id": "EV-1028",
+      "username": "演示车主1028",
+      "battery_capacity": 60,
+      "password": "1",
+      "created_at": "2026-06-10T22:01:34.372965"
+    },
+    "EV-1029": {
+      "car_id": "EV-1029",
+      "username": "演示车主1029",
+      "battery_capacity": 60,
+      "password": "1",
+      "created_at": "2026-06-10T22:01:34.372965"
+    },
+    "EV-1030": {
+      "car_id": "EV-1030",
+      "username": "演示车主1030",
+      "battery_capacity": 60,
+      "password": "1",
+      "created_at": "2026-06-10T22:01:34.372965"
+    },
+    "EV-1031": {
+      "car_id": "EV-1031",
+      "username": "演示车主1031",
+      "battery_capacity": 60,
+      "password": "1",
+      "created_at": "2026-06-10T22:01:34.372965"
+    },
+    "EV-1032": {
+      "car_id": "EV-1032",
+      "username": "演示车主1032",
+      "battery_capacity": 60,
+      "password": "1",
+      "created_at": "2026-06-10T22:01:34.372965"
+    },
+    "EV-1033": {
+      "car_id": "EV-1033",
+      "username": "演示车主1033",
+      "battery_capacity": 60,
+      "password": "1",
+      "created_at": "2026-06-10T22:01:34.372965"
+    },
+    "EV-1034": {
+      "car_id": "EV-1034",
+      "username": "演示车主1034",
+      "battery_capacity": 60,
+      "password": "1",
+      "created_at": "2026-06-10T22:01:34.372965"
+    }
+  },
+  "requests": {},
+  "sessions": {},
+  "bills": {},
+  "details": {},
+  "faults": {},
+  "piles": {
+    "F01": {
+      "pile_id": "F01",
+      "mode": "FAST",
+      "power": 60,
+      "state": "RUNNING",
+      "queue_capacity": 3,
+      "current_car_id": null,
+      "total_charge_num": 0,
+      "total_charge_time": 0.0,
+      "total_capacity": 0.0,
+      "last_report_time": "2026-06-10T22:01:34.372965"
+    },
+    "F02": {
+      "pile_id": "F02",
+      "mode": "FAST",
+      "power": 60,
+      "state": "RUNNING",
+      "queue_capacity": 3,
+      "current_car_id": null,
+      "total_charge_num": 0,
+      "total_charge_time": 0.0,
+      "total_capacity": 0.0,
+      "last_report_time": "2026-06-10T22:01:34.372965"
+    },
+    "F03": {
+      "pile_id": "F03",
+      "mode": "FAST",
+      "power": 60,
+      "state": "RUNNING",
+      "queue_capacity": 3,
+      "current_car_id": null,
+      "total_charge_num": 0,
+      "total_charge_time": 0.0,
+      "total_capacity": 0.0,
+      "last_report_time": "2026-06-10T22:01:34.372965"
+    },
+    "S01": {
+      "pile_id": "S01",
+      "mode": "SLOW",
+      "power": 7,
+      "state": "RUNNING",
+      "queue_capacity": 3,
+      "current_car_id": null,
+      "total_charge_num": 0,
+      "total_charge_time": 0.0,
+      "total_capacity": 0.0,
+      "last_report_time": "2026-06-10T22:01:34.372965"
+    },
+    "S02": {
+      "pile_id": "S02",
+      "mode": "SLOW",
+      "power": 7,
+      "state": "RUNNING",
+      "queue_capacity": 3,
+      "current_car_id": null,
+      "total_charge_num": 0,
+      "total_charge_time": 0.0,
+      "total_capacity": 0.0,
+      "last_report_time": "2026-06-10T22:01:34.372965"
+    }
+  },
+  "config": {
+    "peak_price": 1.2,
+    "normal_price": 0.85,
+    "valley_price": 0.55,
+    "fast_service_rate": 0.8,
+    "slow_service_rate": 0.45
+  },
+  "global_queues": {
+    "FAST": [],
+    "SLOW": []
+  },
+  "pile_queues": {
+    "F01": [],
+    "F02": [],
+    "F03": [],
+    "S01": [],
+    "S02": []
+  }
+}
