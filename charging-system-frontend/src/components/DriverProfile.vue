@@ -7,35 +7,37 @@ const { state, login, register, logout } = useChargingStore()
 const mode = ref('login')
 
 const form = reactive({
-  phone: '13800001024',
-  password: '123456',
-  name: '胡睿',
-  carId: 'EV-1024',
-  plateNo: '京A EV1024',
+  name: '示例车主·赵',
+  carId: 'EV-1001',
+  password: '1',
   batteryCapacity: 60,
 })
 
 const finishedOrders = computed(() => state.orders.filter((order) => order.status === '已完成'))
-const totalKwh = computed(() => finishedOrders.value.reduce((sum, order) => sum + order.amount, 0))
-const totalCost = computed(() => finishedOrders.value.reduce((sum, order) => sum + order.total, 0))
+const totalKwh = computed(() => round2(finishedOrders.value.reduce((sum, order) => sum + order.amount, 0)))
+const totalCost = computed(() => round2(finishedOrders.value.reduce((sum, order) => sum + order.total, 0)))
+
+function round2(value) {
+  return Number((Number(value) || 0).toFixed(2))
+}
 
 function switchMode(nextMode) {
   mode.value = nextMode
-  if (nextMode === 'register' && form.carId === 'EV-1024') {
+  if (nextMode === 'register' && form.carId === 'EV-1001') {
     form.carId = 'EV-2026'
-    form.plateNo = '京A EV2026'
+    form.name = '新车主'
   }
   if (nextMode === 'login' && form.carId === 'EV-2026') {
-    form.carId = 'EV-1024'
-    form.plateNo = '京A EV1024'
+    form.carId = 'EV-1001'
+    form.name = '示例车主·赵'
   }
 }
 
 function handleSubmit() {
   if (mode.value === 'login') {
-    login({ phone: form.phone, name: form.name, carId: form.carId, password: form.password })
+    login({ carId: form.carId, password: form.password })
   } else {
-    register({ ...form })
+    register({ name: form.name, carId: form.carId, batteryCapacity: form.batteryCapacity, password: form.password })
   }
 }
 </script>
@@ -54,32 +56,24 @@ function handleSubmit() {
 
     <form class="profile-form" @submit.prevent="handleSubmit">
       <label>
-        手机号
-        <input v-model="form.phone" type="tel" placeholder="请输入手机号" />
-      </label>
-      <label>
         车辆编号
-        <input v-model="form.carId" type="text" placeholder="例如 EV-1024" />
+        <input v-model="form.carId" type="text" placeholder="例如 EV-1001" />
       </label>
       <label>
         密码
         <input v-model="form.password" type="password" placeholder="请输入密码" />
       </label>
-      <p v-if="state.error" class="helper-text error-text">{{ state.error }}</p>
       <template v-if="mode === 'register'">
         <label>
           姓名
           <input v-model="form.name" type="text" placeholder="请输入姓名" />
         </label>
         <label>
-          车牌号
-          <input v-model="form.plateNo" type="text" placeholder="例如 京A EV1024" />
-        </label>
-        <label>
           电池容量
-          <input v-model.number="form.batteryCapacity" type="number" min="1" />
+          <input v-model.number="form.batteryCapacity" type="number" min="1" /> kWh
         </label>
       </template>
+      <p v-if="state.error" class="helper-text error-text">{{ state.error }}</p>
       <button class="primary wide" :disabled="state.loading" type="submit">
         {{ state.loading ? '处理中...' : mode === 'login' ? '登录' : '创建账户' }}
       </button>
@@ -92,7 +86,7 @@ function handleSubmit() {
         <UserRound :size="32" />
       </div>
       <h2>{{ state.user.name }}</h2>
-      <p>{{ state.user.phone }} · {{ state.user.plateNo }}</p>
+      <p>{{ state.user.carId }}</p>
       <div class="profile-stats">
         <div><span>历史订单</span><strong>{{ state.orders.length }}</strong></div>
         <div><span>累计电量</span><strong>{{ totalKwh }} kWh</strong></div>
@@ -107,7 +101,6 @@ function handleSubmit() {
       </div>
       <dl class="bill-lines">
         <div><dt>车辆编号</dt><dd>{{ state.user.carId }}</dd></div>
-        <div><dt>车牌号</dt><dd>{{ state.user.plateNo }}</dd></div>
         <div><dt>电池容量</dt><dd>{{ state.user.batteryCapacity }} kWh</dd></div>
         <div><dt>默认充电模式</dt><dd>{{ state.driver.mode === 'fast' ? '快充' : '慢充' }}</dd></div>
       </dl>

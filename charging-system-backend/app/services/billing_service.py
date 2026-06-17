@@ -2,21 +2,40 @@ from datetime import datetime, time, timedelta
 
 from app.models.domain import Bill, ChargeMode, DetailedList, new_id
 from app.repositories.memory_store import store
+from app.services import clock
 from app.services.utils import fail, iso, ok
 
 MINUTES_PER_DAY = 24 * 60
 PERIOD_BOUNDARIES = [0, 7 * 60, 10 * 60, 15 * 60, 18 * 60, 21 * 60, 23 * 60, MINUTES_PER_DAY]
+TARIFF_BY_PERIOD = {"峰时段": "PEAK", "平时段": "NORMAL", "谷时段": "VALLEY"}
 
 
 class BillingService:
     def estimate_fee(self, mode: ChargeMode, amount: float, at_time: datetime | None = None):
-        period_name, price = self.period_for(at_time or datetime.now())
+        period_name, price = self.period_for(at_time or clock.now())
         charge_fee = round(amount * price, 2)
         service_fee = round(amount * self.service_rate(mode), 2)
         return charge_fee, service_fee, round(charge_fee + service_fee, 2)
 
+    def estimate_fee_segmented(self, mode: ChargeMode, amount: float, start: datetime, end: datetime):
+        """Accumulated fee for `amount` charged evenly between start and end,
+        billing each tariff window at its own price (matches the final bill)."""
+        if end <= start or amount <= 0:
+            return self.estimate_fee(mode, amount, start)
+        segments = self.split_periods(start, end)
+        total_seconds = sum(max((seg_end - seg_start).total_seconds(), 0) for seg_start, seg_end, _, _ in segments)
+        if total_seconds <= 0:
+            return self.estimate_fee(mode, amount, start)
+        charge_fee = 0.0
+        for seg_start, seg_end, _period_name, price in segments:
+            seg_seconds = max((seg_end - seg_start).total_seconds(), 0)
+            charge_fee += amount * seg_seconds / total_seconds * price
+        charge_fee = round(charge_fee, 2)
+        service_fee = round(amount * self.service_rate(mode), 2)
+        return charge_fee, service_fee, round(charge_fee + service_fee, 2)
+
     def create_bill(self, session, request, charged_amount: float, status: str = "FINISHED"):
-        end_time = session.end_time or datetime.now()
+        end_time = session.end_time or clock.now()
         raw_duration_seconds = max((end_time - session.start_time).total_seconds(), 0)
         duration_seconds = max(raw_duration_seconds, 1)
         duration_minutes = max(duration_seconds / 60, 1)
@@ -113,6 +132,13 @@ class BillingService:
             return fail("账单详单不存在", [])
         return ok(details, "详单查询成功")
 
+    def request_all_detailed_list(self, admin_id: str | None = None):
+        details = [
+            self.serialize_all_detail(detail)
+            for detail in sorted(store.details.values(), key=lambda item: item.start_time, reverse=True)
+        ]
+        return ok({"details": details}, "所有详单查询成功")
+
     def split_periods(self, start: datetime, end: datetime):
         if end <= start:
             period_name, price = self.period_for(start)
@@ -174,6 +200,29 @@ class BillingService:
             "charge_fee": detail.charge_fee,
             "service_fee": detail.service_fee,
             "subtotal": detail.subtotal,
+        }
+
+    def serialize_all_detail(self, detail: DetailedList):
+        bill = store.bills.get(detail.bill_id)
+        car_id = bill.car_id if bill else ""
+        pile_id = bill.pile_id if bill else ""
+        pile = store.piles.get(pile_id)
+        power = pile.power if pile else 0
+        charge_duration = round(detail.charged_amount / power, 2) if power else 0
+        return {
+            "car_id": car_id,
+            "date": detail.start_time.strftime("%Y-%m-%d"),
+            "bill_id": detail.bill_id,
+            "detail_id": detail.detail_id,
+            "charge_pile_num": pile_id,
+            "charge_amount": round(detail.charged_amount, 2),
+            "charge_duration": charge_duration,
+            "start_time": iso(detail.start_time),
+            "end_time": iso(detail.end_time),
+            "charge_fee": detail.charge_fee,
+            "service_fee": detail.service_fee,
+            "subtotal_fee": detail.subtotal,
+            "tariff_type": TARIFF_BY_PERIOD.get(detail.period_name, "NORMAL"),
         }
 
 

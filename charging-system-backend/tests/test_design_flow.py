@@ -65,7 +65,7 @@ def test_uc02_uc03_modify_and_cancel_before_charging():
     assert response.json()["code"] == 1
 
     response = client.post("/queue/Query_Car_State", json={"car_id": "EV-1024"})
-    assert response.json()["data"]["queue_Num"] == "S01"
+    assert response.json()["data"]["queue_Num"] == "T01"
 
     response = client.post("/charging/Cancel_ChargingRequest", json={"car_id": "EV-1024"})
     assert response.json()["code"] == 1
@@ -146,7 +146,7 @@ def test_uc08_uc10_uc11_fault_reschedule_recovery_and_report():
 
     response = client.post("/monitor/Query_FaultAlert", json={"admin_id": "admin"})
     assert response.json()["code"] == 1
-    assert len(response.json()["data"]) == 1
+    assert len(response.json()["data"]["faults"]) == 1
 
     response = client.post("/monitor/Charging_Fault_Recovery", json={"pile_id": "F01"})
     assert response.json()["code"] == 1
@@ -206,3 +206,29 @@ def test_dev_reset_restores_default_state():
     assert response.json()["code"] == 1
     assert "EV-1024" in store.cars
     assert "EV-9999" not in store.cars
+
+
+def test_request_all_detailed_list_returns_admin_rows():
+    client.post(
+        "/charging/E_chargingRequest",
+        json={"car_id": "EV-1024", "request_amount": 20, "request_mode": "FAST"},
+    )
+    client.post(
+        "/charging/Start_Charging",
+        json={"car_id": "EV-1024", "charge_pile_num": "F01"},
+    )
+    client.post(
+        "/charging/End_Charging",
+        json={"car_id": "EV-1024", "charging_pile_num": "F01", "charged_amount": 20},
+    )
+
+    response = client.post("/bill/Request_AllDetailedList", json={"admin_id": "admin"})
+    assert response.json()["code"] == 1
+    details = response.json()["data"]["details"]
+    assert details
+    row = details[0]
+    for key in ["car_id", "charge_pile_num", "date", "charge_amount", "subtotal_fee", "tariff_type"]:
+        assert key in row
+    assert row["car_id"] == "EV-1024"
+    assert row["charge_pile_num"] == "F01"
+    assert row["tariff_type"] in {"PEAK", "NORMAL", "VALLEY"}

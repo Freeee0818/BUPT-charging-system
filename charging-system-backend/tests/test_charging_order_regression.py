@@ -49,7 +49,7 @@ def test_create_query_modify_cancel_before_charging_keeps_no_bill_and_cancelled_
     assert cancel.json()["code"] == 1
     assert not store.bills
 
-    history = client.post("/charging/Request_History", json={"car_id": "EV-1025"}).json()["data"]
+    history = client.post("/charging/Request_History", json={"car_id": "EV-1025"}).json()["data"]["requests"]
     assert history[0]["state"] == RequestState.CANCELLED
 
 

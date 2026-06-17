@@ -5,152 +5,1901 @@
       "username": "默认车主",
       "battery_capacity": 60,
       "password": "123456",
-      "created_at": "2026-06-10T22:01:34.372965"
+      "created_at": "2026-06-17T10:09:04.792324"
     },
     "EV-1025": {
       "car_id": "EV-1025",
       "username": "演示车主1025",
       "battery_capacity": 60,
       "password": "1",
-      "created_at": "2026-06-10T22:01:34.372965"
+      "created_at": "2026-06-17T10:09:04.792324"
     },
     "EV-1026": {
       "car_id": "EV-1026",
       "username": "演示车主1026",
       "battery_capacity": 60,
       "password": "1",
-      "created_at": "2026-06-10T22:01:34.372965"
+      "created_at": "2026-06-17T10:09:04.792324"
     },
     "EV-1027": {
       "car_id": "EV-1027",
       "username": "演示车主1027",
       "battery_capacity": 60,
       "password": "1",
-      "created_at": "2026-06-10T22:01:34.372965"
+      "created_at": "2026-06-17T10:09:04.792324"
     },
     "EV-1028": {
       "car_id": "EV-1028",
       "username": "演示车主1028",
       "battery_capacity": 60,
       "password": "1",
-      "created_at": "2026-06-10T22:01:34.372965"
+      "created_at": "2026-06-17T10:09:04.792324"
     },
     "EV-1029": {
       "car_id": "EV-1029",
       "username": "演示车主1029",
       "battery_capacity": 60,
       "password": "1",
-      "created_at": "2026-06-10T22:01:34.372965"
+      "created_at": "2026-06-17T10:09:04.792324"
     },
     "EV-1030": {
       "car_id": "EV-1030",
       "username": "演示车主1030",
       "battery_capacity": 60,
       "password": "1",
-      "created_at": "2026-06-10T22:01:34.372965"
+      "created_at": "2026-06-17T10:09:04.792324"
     },
     "EV-1031": {
       "car_id": "EV-1031",
       "username": "演示车主1031",
       "battery_capacity": 60,
       "password": "1",
-      "created_at": "2026-06-10T22:01:34.372965"
+      "created_at": "2026-06-17T10:09:04.792324"
     },
     "EV-1032": {
       "car_id": "EV-1032",
       "username": "演示车主1032",
       "battery_capacity": 60,
       "password": "1",
-      "created_at": "2026-06-10T22:01:34.372965"
+      "created_at": "2026-06-17T10:09:04.792324"
     },
     "EV-1033": {
       "car_id": "EV-1033",
       "username": "演示车主1033",
       "battery_capacity": 60,
       "password": "1",
-      "created_at": "2026-06-10T22:01:34.372965"
+      "created_at": "2026-06-17T10:09:04.792324"
     },
     "EV-1034": {
       "car_id": "EV-1034",
       "username": "演示车主1034",
       "battery_capacity": 60,
       "password": "1",
-      "created_at": "2026-06-10T22:01:34.372965"
+      "created_at": "2026-06-17T10:09:04.792324"
+    },
+    "EV-1001": {
+      "car_id": "EV-1001",
+      "username": "车主赵",
+      "battery_capacity": 60,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.792324"
+    },
+    "EV-1002": {
+      "car_id": "EV-1002",
+      "username": "车主钱",
+      "battery_capacity": 75,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.792324"
+    },
+    "EV-1003": {
+      "car_id": "EV-1003",
+      "username": "车主孙",
+      "battery_capacity": 50,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.792324"
+    },
+    "EV-1004": {
+      "car_id": "EV-1004",
+      "username": "车主李",
+      "battery_capacity": 80,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.792324"
+    },
+    "EV-1005": {
+      "car_id": "EV-1005",
+      "username": "车主周",
+      "battery_capacity": 100,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.792324"
+    },
+    "EV-1006": {
+      "car_id": "EV-1006",
+      "username": "车主吴",
+      "battery_capacity": 64,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.792324"
+    },
+    "V1": {
+      "car_id": "V1",
+      "username": "车主1",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.844115"
+    },
+    "V2": {
+      "car_id": "V2",
+      "username": "车主2",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.859454"
+    },
+    "V3": {
+      "car_id": "V3",
+      "username": "车主3",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.876760"
+    },
+    "V4": {
+      "car_id": "V4",
+      "username": "车主4",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.890772"
+    },
+    "V5": {
+      "car_id": "V5",
+      "username": "车主5",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.907201"
+    },
+    "V6": {
+      "car_id": "V6",
+      "username": "车主6",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.920467"
+    },
+    "V7": {
+      "car_id": "V7",
+      "username": "车主7",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.934158"
+    },
+    "V8": {
+      "car_id": "V8",
+      "username": "车主8",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.948851"
+    },
+    "V9": {
+      "car_id": "V9",
+      "username": "车主9",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.962596"
+    },
+    "V10": {
+      "car_id": "V10",
+      "username": "车主10",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.976740"
+    },
+    "V11": {
+      "car_id": "V11",
+      "username": "车主11",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:04.989683"
+    },
+    "V12": {
+      "car_id": "V12",
+      "username": "车主12",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.002166"
+    },
+    "V13": {
+      "car_id": "V13",
+      "username": "车主13",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.017171"
+    },
+    "V14": {
+      "car_id": "V14",
+      "username": "车主14",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.032459"
+    },
+    "V15": {
+      "car_id": "V15",
+      "username": "车主15",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.051996"
+    },
+    "V16": {
+      "car_id": "V16",
+      "username": "车主16",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.070241"
+    },
+    "V17": {
+      "car_id": "V17",
+      "username": "车主17",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.088735"
+    },
+    "V18": {
+      "car_id": "V18",
+      "username": "车主18",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.104869"
+    },
+    "V19": {
+      "car_id": "V19",
+      "username": "车主19",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.121217"
+    },
+    "V20": {
+      "car_id": "V20",
+      "username": "车主20",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.135439"
+    },
+    "V21": {
+      "car_id": "V21",
+      "username": "车主21",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.156492"
+    },
+    "V22": {
+      "car_id": "V22",
+      "username": "车主22",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.179628"
+    },
+    "V23": {
+      "car_id": "V23",
+      "username": "车主23",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.197172"
+    },
+    "V24": {
+      "car_id": "V24",
+      "username": "车主24",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.216757"
+    },
+    "V25": {
+      "car_id": "V25",
+      "username": "车主25",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.233620"
+    },
+    "V26": {
+      "car_id": "V26",
+      "username": "车主26",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.255491"
+    },
+    "V27": {
+      "car_id": "V27",
+      "username": "车主27",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.276656"
+    },
+    "V28": {
+      "car_id": "V28",
+      "username": "车主28",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.296882"
+    },
+    "V29": {
+      "car_id": "V29",
+      "username": "车主29",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.316511"
+    },
+    "V30": {
+      "car_id": "V30",
+      "username": "车主30",
+      "battery_capacity": 200.0,
+      "password": "1",
+      "created_at": "2026-06-17T10:09:05.340536"
     }
   },
-  "requests": {},
-  "sessions": {},
-  "bills": {},
-  "details": {},
-  "faults": {},
+  "requests": {
+    "REQ-C1743BABDD": {
+      "request_id": "REQ-C1743BABDD",
+      "car_id": "V1",
+      "request_amount": 40.0,
+      "request_mode": "SLOW",
+      "state": "CANCELLED",
+      "queue_num": "T03",
+      "request_time": "2026-06-17T06:00:00",
+      "assigned_pile_id": "T03"
+    },
+    "REQ-F8ABE3EAB3": {
+      "request_id": "REQ-F8ABE3EAB3",
+      "car_id": "V2",
+      "request_amount": 30.0,
+      "request_mode": "SLOW",
+      "state": "CANCELLED",
+      "queue_num": "T02",
+      "request_time": "2026-06-17T06:05:00",
+      "assigned_pile_id": "T02"
+    },
+    "REQ-29491B71F5": {
+      "request_id": "REQ-29491B71F5",
+      "car_id": "V3",
+      "request_amount": 100.0,
+      "request_mode": "FAST",
+      "state": "FINISHED",
+      "queue_num": "F01",
+      "request_time": "2026-06-17T06:10:00",
+      "assigned_pile_id": "F01"
+    },
+    "REQ-AABA788063": {
+      "request_id": "REQ-AABA788063",
+      "car_id": "V4",
+      "request_amount": 120.0,
+      "request_mode": "FAST",
+      "state": "FINISHED",
+      "queue_num": "F02",
+      "request_time": "2026-06-17T06:15:00",
+      "assigned_pile_id": "F02"
+    },
+    "REQ-D9775A7EAE": {
+      "request_id": "REQ-D9775A7EAE",
+      "car_id": "V5",
+      "request_amount": 20.0,
+      "request_mode": "SLOW",
+      "state": "FINISHED",
+      "queue_num": "T02",
+      "request_time": "2026-06-17T06:25:00",
+      "assigned_pile_id": "T02"
+    },
+    "REQ-9904A3093B": {
+      "request_id": "REQ-9904A3093B",
+      "car_id": "V6",
+      "request_amount": 20.0,
+      "request_mode": "SLOW",
+      "state": "FINISHED",
+      "queue_num": "T03",
+      "request_time": "2026-06-17T06:30:00",
+      "assigned_pile_id": "T03"
+    },
+    "REQ-A4216BAB5F": {
+      "request_id": "REQ-A4216BAB5F",
+      "car_id": "V7",
+      "request_amount": 110.0,
+      "request_mode": "FAST",
+      "state": "FINISHED",
+      "queue_num": "F01",
+      "request_time": "2026-06-17T06:35:00",
+      "assigned_pile_id": "F01"
+    },
+    "REQ-3C0E621299": {
+      "request_id": "REQ-3C0E621299",
+      "car_id": "V8",
+      "request_amount": 20.0,
+      "request_mode": "SLOW",
+      "state": "FINISHED",
+      "queue_num": "T02",
+      "request_time": "2026-06-17T06:40:00",
+      "assigned_pile_id": "T02"
+    },
+    "REQ-904C8FAF2C": {
+      "request_id": "REQ-904C8FAF2C",
+      "car_id": "V9",
+      "request_amount": 105.0,
+      "request_mode": "FAST",
+      "state": "FINISHED",
+      "queue_num": "F02",
+      "request_time": "2026-06-17T06:45:00",
+      "assigned_pile_id": "F02"
+    },
+    "REQ-15E2E16232": {
+      "request_id": "REQ-15E2E16232",
+      "car_id": "V10",
+      "request_amount": 10.0,
+      "request_mode": "SLOW",
+      "state": "FINISHED",
+      "queue_num": "T03",
+      "request_time": "2026-06-17T06:50:00",
+      "assigned_pile_id": "T03"
+    },
+    "REQ-E355AAE5B3": {
+      "request_id": "REQ-E355AAE5B3",
+      "car_id": "V11",
+      "request_amount": 110.0,
+      "request_mode": "FAST",
+      "state": "FINISHED",
+      "queue_num": "F01",
+      "request_time": "2026-06-17T06:55:00",
+      "assigned_pile_id": "F01"
+    },
+    "REQ-73F721B299": {
+      "request_id": "REQ-73F721B299",
+      "car_id": "V12",
+      "request_amount": 90.0,
+      "request_mode": "FAST",
+      "state": "FINISHED",
+      "queue_num": "F02",
+      "request_time": "2026-06-17T07:00:00",
+      "assigned_pile_id": "F02"
+    },
+    "REQ-E982F37400": {
+      "request_id": "REQ-E982F37400",
+      "car_id": "V13",
+      "request_amount": 110.0,
+      "request_mode": "FAST",
+      "state": "FINISHED",
+      "queue_num": "F02",
+      "request_time": "2026-06-17T07:05:00",
+      "assigned_pile_id": "F02"
+    },
+    "REQ-92FD5C96EA": {
+      "request_id": "REQ-92FD5C96EA",
+      "car_id": "V14",
+      "request_amount": 30.0,
+      "request_mode": "FAST",
+      "state": "FINISHED",
+      "queue_num": "F02",
+      "request_time": "2026-06-17T07:10:00",
+      "assigned_pile_id": "F02"
+    },
+    "REQ-641A6DA151": {
+      "request_id": "REQ-641A6DA151",
+      "car_id": "V15",
+      "request_amount": 10.0,
+      "request_mode": "SLOW",
+      "state": "FINISHED",
+      "queue_num": "T03",
+      "request_time": "2026-06-17T07:15:00",
+      "assigned_pile_id": "T03"
+    },
+    "REQ-DD276E78CB": {
+      "request_id": "REQ-DD276E78CB",
+      "car_id": "V16",
+      "request_amount": 60.0,
+      "request_mode": "FAST",
+      "state": "FINISHED",
+      "queue_num": "F01",
+      "request_time": "2026-06-17T07:20:00",
+      "assigned_pile_id": "F01"
+    },
+    "REQ-33B4B302D0": {
+      "request_id": "REQ-33B4B302D0",
+      "car_id": "V17",
+      "request_amount": 10.0,
+      "request_mode": "SLOW",
+      "state": "FINISHED",
+      "queue_num": "T01",
+      "request_time": "2026-06-17T07:25:00",
+      "assigned_pile_id": "T01"
+    },
+    "REQ-65918D2857": {
+      "request_id": "REQ-65918D2857",
+      "car_id": "V18",
+      "request_amount": 7.5,
+      "request_mode": "SLOW",
+      "state": "FINISHED",
+      "queue_num": "T02",
+      "request_time": "2026-06-17T07:30:00",
+      "assigned_pile_id": "T02"
+    },
+    "REQ-2D92C277AC": {
+      "request_id": "REQ-2D92C277AC",
+      "car_id": "V19",
+      "request_amount": 75.0,
+      "request_mode": "FAST",
+      "state": "CANCELLED",
+      "queue_num": "F-GLOBAL",
+      "request_time": "2026-06-17T07:35:00",
+      "assigned_pile_id": null
+    },
+    "REQ-67B4835A1B": {
+      "request_id": "REQ-67B4835A1B",
+      "car_id": "V20",
+      "request_amount": 95.0,
+      "request_mode": "FAST",
+      "state": "FINISHED",
+      "queue_num": "F02",
+      "request_time": "2026-06-17T07:40:00",
+      "assigned_pile_id": "F02"
+    },
+    "REQ-C9A0F2678D": {
+      "request_id": "REQ-C9A0F2678D",
+      "car_id": "V21",
+      "request_amount": 35.0,
+      "request_mode": "FAST",
+      "state": "FINISHED",
+      "queue_num": "F01",
+      "request_time": "2026-06-17T07:45:00",
+      "assigned_pile_id": "F01"
+    },
+    "REQ-D9E0BAE6A0": {
+      "request_id": "REQ-D9E0BAE6A0",
+      "car_id": "V22",
+      "request_amount": 70.0,
+      "request_mode": "FAST",
+      "state": "FINISHED",
+      "queue_num": "F02",
+      "request_time": "2026-06-17T07:50:00",
+      "assigned_pile_id": "F02"
+    },
+    "REQ-5DC2F10873": {
+      "request_id": "REQ-5DC2F10873",
+      "car_id": "V23",
+      "request_amount": 40.0,
+      "request_mode": "FAST",
+      "state": "FINISHED",
+      "queue_num": "F02",
+      "request_time": "2026-06-17T07:55:00",
+      "assigned_pile_id": "F02"
+    },
+    "REQ-DF34D1E6C8": {
+      "request_id": "REQ-DF34D1E6C8",
+      "car_id": "V24",
+      "request_amount": 5.0,
+      "request_mode": "SLOW",
+      "state": "FINISHED",
+      "queue_num": "T01",
+      "request_time": "2026-06-17T08:00:00",
+      "assigned_pile_id": "T01"
+    },
+    "REQ-A6E1C7B898": {
+      "request_id": "REQ-A6E1C7B898",
+      "car_id": "V25",
+      "request_amount": 15.0,
+      "request_mode": "SLOW",
+      "state": "FINISHED",
+      "queue_num": "T02",
+      "request_time": "2026-06-17T08:20:00",
+      "assigned_pile_id": "T02"
+    },
+    "REQ-373678170B": {
+      "request_id": "REQ-373678170B",
+      "car_id": "V26",
+      "request_amount": 20.0,
+      "request_mode": "SLOW",
+      "state": "FINISHED",
+      "queue_num": "T03",
+      "request_time": "2026-06-17T08:30:00",
+      "assigned_pile_id": "T03"
+    },
+    "REQ-A7C2640E91": {
+      "request_id": "REQ-A7C2640E91",
+      "car_id": "V27",
+      "request_amount": 25.0,
+      "request_mode": "SLOW",
+      "state": "CANCELLED",
+      "queue_num": "T01",
+      "request_time": "2026-06-17T08:35:00",
+      "assigned_pile_id": "T01"
+    },
+    "REQ-189ACFE417": {
+      "request_id": "REQ-189ACFE417",
+      "car_id": "V28",
+      "request_amount": 30.0,
+      "request_mode": "FAST",
+      "state": "CANCELLED",
+      "queue_num": "F-GLOBAL",
+      "request_time": "2026-06-17T09:00:00",
+      "assigned_pile_id": null
+    },
+    "REQ-4C4A816F3B": {
+      "request_id": "REQ-4C4A816F3B",
+      "car_id": "V29",
+      "request_amount": 30.0,
+      "request_mode": "SLOW",
+      "state": "FINISHED",
+      "queue_num": "T01",
+      "request_time": "2026-06-17T09:50:00",
+      "assigned_pile_id": "T01"
+    },
+    "REQ-A99766DDA0": {
+      "request_id": "REQ-A99766DDA0",
+      "car_id": "V30",
+      "request_amount": 10.0,
+      "request_mode": "SLOW",
+      "state": "FINISHED",
+      "queue_num": "T03",
+      "request_time": "2026-06-17T10:00:00",
+      "assigned_pile_id": "T03"
+    },
+    "REQ-A2E9325322": {
+      "request_id": "REQ-A2E9325322",
+      "car_id": "EV-1001",
+      "request_amount": 30.0,
+      "request_mode": "FAST",
+      "state": "FINISHED",
+      "queue_num": "F01",
+      "request_time": "2026-06-17T10:24:13.260924",
+      "assigned_pile_id": "F01"
+    }
+  },
+  "sessions": {
+    "SESSION-FE77A84855": {
+      "session_id": "SESSION-FE77A84855",
+      "car_id": "V1",
+      "pile_id": "T01",
+      "request_id": "REQ-C1743BABDD",
+      "start_time": "2026-06-17T06:00:00",
+      "end_time": "2026-06-17T08:25:00",
+      "charged_amount": 24.166666666666664,
+      "interrupted_by_fault": true
+    },
+    "SESSION-B69B3730C9": {
+      "session_id": "SESSION-B69B3730C9",
+      "car_id": "V2",
+      "pile_id": "T02",
+      "request_id": "REQ-F8ABE3EAB3",
+      "start_time": "2026-06-17T06:05:00",
+      "end_time": "2026-06-17T06:20:00",
+      "charged_amount": 2.5,
+      "interrupted_by_fault": false
+    },
+    "SESSION-707C208E2A": {
+      "session_id": "SESSION-707C208E2A",
+      "car_id": "V3",
+      "pile_id": "F01",
+      "request_id": "REQ-29491B71F5",
+      "start_time": "2026-06-17T06:10:00",
+      "end_time": "2026-06-17T08:50:00",
+      "charged_amount": 80.0,
+      "interrupted_by_fault": true
+    },
+    "SESSION-8561BA3D8E": {
+      "session_id": "SESSION-8561BA3D8E",
+      "car_id": "V4",
+      "pile_id": "F02",
+      "request_id": "REQ-AABA788063",
+      "start_time": "2026-06-17T06:15:00",
+      "end_time": "2026-06-17T10:15:00",
+      "charged_amount": 120.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-A5BA343393": {
+      "session_id": "SESSION-A5BA343393",
+      "car_id": "V5",
+      "pile_id": "T02",
+      "request_id": "REQ-D9775A7EAE",
+      "start_time": "2026-06-17T06:25:00",
+      "end_time": "2026-06-17T08:25:00",
+      "charged_amount": 20.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-993550F66E": {
+      "session_id": "SESSION-993550F66E",
+      "car_id": "V6",
+      "pile_id": "T03",
+      "request_id": "REQ-9904A3093B",
+      "start_time": "2026-06-17T06:30:00",
+      "end_time": "2026-06-17T08:30:00",
+      "charged_amount": 20.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-2DE931C924": {
+      "session_id": "SESSION-2DE931C924",
+      "car_id": "V8",
+      "pile_id": "T02",
+      "request_id": "REQ-3C0E621299",
+      "start_time": "2026-06-17T08:25:00",
+      "end_time": "2026-06-17T10:25:00",
+      "charged_amount": 20.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-C1F97D6631": {
+      "session_id": "SESSION-C1F97D6631",
+      "car_id": "V10",
+      "pile_id": "T03",
+      "request_id": "REQ-15E2E16232",
+      "start_time": "2026-06-17T08:30:00",
+      "end_time": "2026-06-17T09:30:00",
+      "charged_amount": 10.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-77C85F65FB": {
+      "session_id": "SESSION-77C85F65FB",
+      "car_id": "V17",
+      "pile_id": "T01",
+      "request_id": "REQ-33B4B302D0",
+      "start_time": "2026-06-17T09:15:00",
+      "end_time": "2026-06-17T10:15:00",
+      "charged_amount": 10.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-89BCF3C34D": {
+      "session_id": "SESSION-89BCF3C34D",
+      "car_id": "V15",
+      "pile_id": "T03",
+      "request_id": "REQ-641A6DA151",
+      "start_time": "2026-06-17T09:30:00",
+      "end_time": "2026-06-17T10:30:00",
+      "charged_amount": 10.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-8A29708521": {
+      "session_id": "SESSION-8A29708521",
+      "car_id": "V9",
+      "pile_id": "F02",
+      "request_id": "REQ-904C8FAF2C",
+      "start_time": "2026-06-17T10:15:00",
+      "end_time": "2026-06-17T13:45:00",
+      "charged_amount": 105.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-D0042471D3": {
+      "session_id": "SESSION-D0042471D3",
+      "car_id": "V24",
+      "pile_id": "T01",
+      "request_id": "REQ-DF34D1E6C8",
+      "start_time": "2026-06-17T10:15:00",
+      "end_time": "2026-06-17T10:45:00",
+      "charged_amount": 5.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-521310F4E3": {
+      "session_id": "SESSION-521310F4E3",
+      "car_id": "V18",
+      "pile_id": "T02",
+      "request_id": "REQ-65918D2857",
+      "start_time": "2026-06-17T10:25:00",
+      "end_time": "2026-06-17T11:10:00",
+      "charged_amount": 7.5,
+      "interrupted_by_fault": false
+    },
+    "SESSION-C36C64ECB1": {
+      "session_id": "SESSION-C36C64ECB1",
+      "car_id": "V26",
+      "pile_id": "T03",
+      "request_id": "REQ-373678170B",
+      "start_time": "2026-06-17T10:30:00",
+      "end_time": "2026-06-17T12:30:00",
+      "charged_amount": 20.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-90C297F68D": {
+      "session_id": "SESSION-90C297F68D",
+      "car_id": "V29",
+      "pile_id": "T01",
+      "request_id": "REQ-4C4A816F3B",
+      "start_time": "2026-06-17T10:45:00",
+      "end_time": "2026-06-17T13:45:00",
+      "charged_amount": 30.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-47C73A8BEF": {
+      "session_id": "SESSION-47C73A8BEF",
+      "car_id": "V3",
+      "pile_id": "F01",
+      "request_id": "REQ-29491B71F5",
+      "start_time": "2026-06-17T10:50:00",
+      "end_time": "2026-06-17T14:10:00",
+      "charged_amount": 100.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-80D954AB0F": {
+      "session_id": "SESSION-80D954AB0F",
+      "car_id": "V25",
+      "pile_id": "T02",
+      "request_id": "REQ-A6E1C7B898",
+      "start_time": "2026-06-17T11:10:00",
+      "end_time": "2026-06-17T12:40:00",
+      "charged_amount": 15.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-3476FE0145": {
+      "session_id": "SESSION-3476FE0145",
+      "car_id": "V30",
+      "pile_id": "T03",
+      "request_id": "REQ-A99766DDA0",
+      "start_time": "2026-06-17T12:30:00",
+      "end_time": "2026-06-17T13:30:00",
+      "charged_amount": 10.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-315F2E59DB": {
+      "session_id": "SESSION-315F2E59DB",
+      "car_id": "V12",
+      "pile_id": "F02",
+      "request_id": "REQ-73F721B299",
+      "start_time": "2026-06-17T13:45:00",
+      "end_time": "2026-06-17T16:45:00",
+      "charged_amount": 90.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-A3C8B3A704": {
+      "session_id": "SESSION-A3C8B3A704",
+      "car_id": "V7",
+      "pile_id": "F01",
+      "request_id": "REQ-A4216BAB5F",
+      "start_time": "2026-06-17T14:10:00",
+      "end_time": "2026-06-17T17:50:00",
+      "charged_amount": 110.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-2183099601": {
+      "session_id": "SESSION-2183099601",
+      "car_id": "V13",
+      "pile_id": "F02",
+      "request_id": "REQ-E982F37400",
+      "start_time": "2026-06-17T16:45:00",
+      "end_time": "2026-06-17T20:25:00",
+      "charged_amount": 110.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-8671ADA7D9": {
+      "session_id": "SESSION-8671ADA7D9",
+      "car_id": "V11",
+      "pile_id": "F01",
+      "request_id": "REQ-E355AAE5B3",
+      "start_time": "2026-06-17T17:50:00",
+      "end_time": "2026-06-17T21:30:00",
+      "charged_amount": 110.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-8418368462": {
+      "session_id": "SESSION-8418368462",
+      "car_id": "V14",
+      "pile_id": "F02",
+      "request_id": "REQ-92FD5C96EA",
+      "start_time": "2026-06-17T20:25:00",
+      "end_time": "2026-06-17T21:25:00",
+      "charged_amount": 30.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-3FD6561A95": {
+      "session_id": "SESSION-3FD6561A95",
+      "car_id": "V20",
+      "pile_id": "F02",
+      "request_id": "REQ-67B4835A1B",
+      "start_time": "2026-06-17T21:25:00",
+      "end_time": "2026-06-18T00:35:00",
+      "charged_amount": 95.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-B1ECA40BA1": {
+      "session_id": "SESSION-B1ECA40BA1",
+      "car_id": "V16",
+      "pile_id": "F01",
+      "request_id": "REQ-DD276E78CB",
+      "start_time": "2026-06-17T21:30:00",
+      "end_time": "2026-06-17T23:30:00",
+      "charged_amount": 60.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-47F8F3362C": {
+      "session_id": "SESSION-47F8F3362C",
+      "car_id": "V21",
+      "pile_id": "F01",
+      "request_id": "REQ-C9A0F2678D",
+      "start_time": "2026-06-17T23:30:00",
+      "end_time": "2026-06-18T00:40:00",
+      "charged_amount": 35.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-2D3345F039": {
+      "session_id": "SESSION-2D3345F039",
+      "car_id": "V22",
+      "pile_id": "F02",
+      "request_id": "REQ-D9E0BAE6A0",
+      "start_time": "2026-06-18T00:35:00",
+      "end_time": "2026-06-18T02:55:00",
+      "charged_amount": 70.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-1130E4756C": {
+      "session_id": "SESSION-1130E4756C",
+      "car_id": "V23",
+      "pile_id": "F02",
+      "request_id": "REQ-5DC2F10873",
+      "start_time": "2026-06-18T02:55:00",
+      "end_time": "2026-06-18T04:15:00",
+      "charged_amount": 40.0,
+      "interrupted_by_fault": false
+    },
+    "SESSION-F8D65EE31B": {
+      "session_id": "SESSION-F8D65EE31B",
+      "car_id": "EV-1001",
+      "pile_id": "F01",
+      "request_id": "REQ-A2E9325322",
+      "start_time": "2026-06-17T10:24:16.116347",
+      "end_time": "2026-06-17T10:24:33.351481",
+      "charged_amount": 8.617567,
+      "interrupted_by_fault": false
+    }
+  },
+  "bills": {
+    "BILL-5E2EC4ABFB": {
+      "bill_id": "BILL-5E2EC4ABFB",
+      "car_id": "V2",
+      "pile_id": "T02",
+      "session_id": "SESSION-B69B3730C9",
+      "charged_amount": 2.5,
+      "start_time": "2026-06-17T06:05:00",
+      "end_time": "2026-06-17T06:20:00",
+      "duration_minutes": 15.0,
+      "charge_fee": 1.0,
+      "service_fee": 2.0,
+      "total_fee": 3.0,
+      "status": "CANCELLED"
+    },
+    "BILL-D44CC5DAF8": {
+      "bill_id": "BILL-D44CC5DAF8",
+      "car_id": "V5",
+      "pile_id": "T02",
+      "session_id": "SESSION-A5BA343393",
+      "charged_amount": 20.0,
+      "start_time": "2026-06-17T06:25:00",
+      "end_time": "2026-06-17T08:25:00",
+      "duration_minutes": 120.0,
+      "charge_fee": 12.25,
+      "service_fee": 16.0,
+      "total_fee": 28.25,
+      "status": "FINISHED"
+    },
+    "BILL-DFAE907D4B": {
+      "bill_id": "BILL-DFAE907D4B",
+      "car_id": "V6",
+      "pile_id": "T03",
+      "session_id": "SESSION-993550F66E",
+      "charged_amount": 20.0,
+      "start_time": "2026-06-17T06:30:00",
+      "end_time": "2026-06-17T08:30:00",
+      "duration_minutes": 120.0,
+      "charge_fee": 12.5,
+      "service_fee": 16.0,
+      "total_fee": 28.5,
+      "status": "FINISHED"
+    },
+    "BILL-F934A556D1": {
+      "bill_id": "BILL-F934A556D1",
+      "car_id": "V10",
+      "pile_id": "T03",
+      "session_id": "SESSION-C1F97D6631",
+      "charged_amount": 10.0,
+      "start_time": "2026-06-17T08:30:00",
+      "end_time": "2026-06-17T09:30:00",
+      "duration_minutes": 60.0,
+      "charge_fee": 7.0,
+      "service_fee": 8.0,
+      "total_fee": 15.0,
+      "status": "FINISHED"
+    },
+    "BILL-C7308E2A20": {
+      "bill_id": "BILL-C7308E2A20",
+      "car_id": "V4",
+      "pile_id": "F02",
+      "session_id": "SESSION-8561BA3D8E",
+      "charged_amount": 120.0,
+      "start_time": "2026-06-17T06:15:00",
+      "end_time": "2026-06-17T10:15:00",
+      "duration_minutes": 240.0,
+      "charge_fee": 79.5,
+      "service_fee": 96.0,
+      "total_fee": 175.5,
+      "status": "FINISHED"
+    },
+    "BILL-4A721DC3D6": {
+      "bill_id": "BILL-4A721DC3D6",
+      "car_id": "V17",
+      "pile_id": "T01",
+      "session_id": "SESSION-77C85F65FB",
+      "charged_amount": 10.0,
+      "start_time": "2026-06-17T09:15:00",
+      "end_time": "2026-06-17T10:15:00",
+      "duration_minutes": 60.0,
+      "charge_fee": 7.75,
+      "service_fee": 8.0,
+      "total_fee": 15.75,
+      "status": "FINISHED"
+    },
+    "BILL-D14D0F5732": {
+      "bill_id": "BILL-D14D0F5732",
+      "car_id": "V8",
+      "pile_id": "T02",
+      "session_id": "SESSION-2DE931C924",
+      "charged_amount": 20.0,
+      "start_time": "2026-06-17T08:25:00",
+      "end_time": "2026-06-17T10:25:00",
+      "duration_minutes": 120.0,
+      "charge_fee": 15.25,
+      "service_fee": 16.0,
+      "total_fee": 31.25,
+      "status": "FINISHED"
+    },
+    "BILL-27FF2BA478": {
+      "bill_id": "BILL-27FF2BA478",
+      "car_id": "V15",
+      "pile_id": "T03",
+      "session_id": "SESSION-89BCF3C34D",
+      "charged_amount": 10.0,
+      "start_time": "2026-06-17T09:30:00",
+      "end_time": "2026-06-17T10:30:00",
+      "duration_minutes": 60.0,
+      "charge_fee": 8.5,
+      "service_fee": 8.0,
+      "total_fee": 16.5,
+      "status": "FINISHED"
+    },
+    "BILL-F634011018": {
+      "bill_id": "BILL-F634011018",
+      "car_id": "V24",
+      "pile_id": "T01",
+      "session_id": "SESSION-D0042471D3",
+      "charged_amount": 5.0,
+      "start_time": "2026-06-17T10:15:00",
+      "end_time": "2026-06-17T10:45:00",
+      "duration_minutes": 30.0,
+      "charge_fee": 5.0,
+      "service_fee": 4.0,
+      "total_fee": 9.0,
+      "status": "FINISHED"
+    },
+    "BILL-7B5BEAED70": {
+      "bill_id": "BILL-7B5BEAED70",
+      "car_id": "V18",
+      "pile_id": "T02",
+      "session_id": "SESSION-521310F4E3",
+      "charged_amount": 7.5,
+      "start_time": "2026-06-17T10:25:00",
+      "end_time": "2026-06-17T11:10:00",
+      "duration_minutes": 45.0,
+      "charge_fee": 7.5,
+      "service_fee": 6.0,
+      "total_fee": 13.5,
+      "status": "FINISHED"
+    },
+    "BILL-4977B1CE14": {
+      "bill_id": "BILL-4977B1CE14",
+      "car_id": "V26",
+      "pile_id": "T03",
+      "session_id": "SESSION-C36C64ECB1",
+      "charged_amount": 20.0,
+      "start_time": "2026-06-17T10:30:00",
+      "end_time": "2026-06-17T12:30:00",
+      "duration_minutes": 120.0,
+      "charge_fee": 20.0,
+      "service_fee": 16.0,
+      "total_fee": 36.0,
+      "status": "FINISHED"
+    },
+    "BILL-92E1FD5317": {
+      "bill_id": "BILL-92E1FD5317",
+      "car_id": "V25",
+      "pile_id": "T02",
+      "session_id": "SESSION-80D954AB0F",
+      "charged_amount": 15.0,
+      "start_time": "2026-06-17T11:10:00",
+      "end_time": "2026-06-17T12:40:00",
+      "duration_minutes": 90.0,
+      "charge_fee": 15.0,
+      "service_fee": 12.0,
+      "total_fee": 27.0,
+      "status": "FINISHED"
+    },
+    "BILL-E6321BE451": {
+      "bill_id": "BILL-E6321BE451",
+      "car_id": "V30",
+      "pile_id": "T03",
+      "session_id": "SESSION-3476FE0145",
+      "charged_amount": 10.0,
+      "start_time": "2026-06-17T12:30:00",
+      "end_time": "2026-06-17T13:30:00",
+      "duration_minutes": 60.0,
+      "charge_fee": 10.0,
+      "service_fee": 8.0,
+      "total_fee": 18.0,
+      "status": "FINISHED"
+    },
+    "BILL-E5B5474CC0": {
+      "bill_id": "BILL-E5B5474CC0",
+      "car_id": "V9",
+      "pile_id": "F02",
+      "session_id": "SESSION-8A29708521",
+      "charged_amount": 105.0,
+      "start_time": "2026-06-17T10:15:00",
+      "end_time": "2026-06-17T13:45:00",
+      "duration_minutes": 210.0,
+      "charge_fee": 105.0,
+      "service_fee": 84.0,
+      "total_fee": 189.0,
+      "status": "FINISHED"
+    },
+    "BILL-3A193DF085": {
+      "bill_id": "BILL-3A193DF085",
+      "car_id": "V29",
+      "pile_id": "T01",
+      "session_id": "SESSION-90C297F68D",
+      "charged_amount": 30.0,
+      "start_time": "2026-06-17T10:45:00",
+      "end_time": "2026-06-17T13:45:00",
+      "duration_minutes": 180.0,
+      "charge_fee": 30.0,
+      "service_fee": 24.0,
+      "total_fee": 54.0,
+      "status": "FINISHED"
+    },
+    "BILL-6C02510A7C": {
+      "bill_id": "BILL-6C02510A7C",
+      "car_id": "V3",
+      "pile_id": "F01",
+      "session_id": "SESSION-47C73A8BEF",
+      "charged_amount": 100.0,
+      "start_time": "2026-06-17T10:50:00",
+      "end_time": "2026-06-17T14:10:00",
+      "duration_minutes": 200.0,
+      "charge_fee": 100.0,
+      "service_fee": 80.0,
+      "total_fee": 180.0,
+      "status": "FINISHED"
+    },
+    "BILL-E3C163BCF3": {
+      "bill_id": "BILL-E3C163BCF3",
+      "car_id": "V12",
+      "pile_id": "F02",
+      "session_id": "SESSION-315F2E59DB",
+      "charged_amount": 90.0,
+      "start_time": "2026-06-17T13:45:00",
+      "end_time": "2026-06-17T16:45:00",
+      "duration_minutes": 180.0,
+      "charge_fee": 74.25,
+      "service_fee": 72.0,
+      "total_fee": 146.25,
+      "status": "FINISHED"
+    },
+    "BILL-8F6F71CA9A": {
+      "bill_id": "BILL-8F6F71CA9A",
+      "car_id": "V7",
+      "pile_id": "F01",
+      "session_id": "SESSION-A3C8B3A704",
+      "charged_amount": 110.0,
+      "start_time": "2026-06-17T14:10:00",
+      "end_time": "2026-06-17T17:50:00",
+      "duration_minutes": 220.0,
+      "charge_fee": 84.5,
+      "service_fee": 88.0,
+      "total_fee": 172.5,
+      "status": "FINISHED"
+    },
+    "BILL-D3704C1F8B": {
+      "bill_id": "BILL-D3704C1F8B",
+      "car_id": "V13",
+      "pile_id": "F02",
+      "session_id": "SESSION-2183099601",
+      "charged_amount": 110.0,
+      "start_time": "2026-06-17T16:45:00",
+      "end_time": "2026-06-17T20:25:00",
+      "duration_minutes": 220.0,
+      "charge_fee": 98.75,
+      "service_fee": 88.0,
+      "total_fee": 186.75,
+      "status": "FINISHED"
+    },
+    "BILL-46525B775A": {
+      "bill_id": "BILL-46525B775A",
+      "car_id": "V14",
+      "pile_id": "F02",
+      "session_id": "SESSION-8418368462",
+      "charged_amount": 30.0,
+      "start_time": "2026-06-17T20:25:00",
+      "end_time": "2026-06-17T21:25:00",
+      "duration_minutes": 60.0,
+      "charge_fee": 26.25,
+      "service_fee": 24.0,
+      "total_fee": 50.25,
+      "status": "FINISHED"
+    },
+    "BILL-89472B9416": {
+      "bill_id": "BILL-89472B9416",
+      "car_id": "V11",
+      "pile_id": "F01",
+      "session_id": "SESSION-8671ADA7D9",
+      "charged_amount": 110.0,
+      "start_time": "2026-06-17T17:50:00",
+      "end_time": "2026-06-17T21:30:00",
+      "duration_minutes": 220.0,
+      "charge_fee": 104.0,
+      "service_fee": 88.0,
+      "total_fee": 192.0,
+      "status": "FINISHED"
+    },
+    "BILL-6ED39E887D": {
+      "bill_id": "BILL-6ED39E887D",
+      "car_id": "V16",
+      "pile_id": "F01",
+      "session_id": "SESSION-B1ECA40BA1",
+      "charged_amount": 60.0,
+      "start_time": "2026-06-17T21:30:00",
+      "end_time": "2026-06-17T23:30:00",
+      "duration_minutes": 120.0,
+      "charge_fee": 37.5,
+      "service_fee": 48.0,
+      "total_fee": 85.5,
+      "status": "FINISHED"
+    },
+    "BILL-1B506E204B": {
+      "bill_id": "BILL-1B506E204B",
+      "car_id": "V20",
+      "pile_id": "F02",
+      "session_id": "SESSION-3FD6561A95",
+      "charged_amount": 95.0,
+      "start_time": "2026-06-17T21:25:00",
+      "end_time": "2026-06-18T00:35:00",
+      "duration_minutes": 190.0,
+      "charge_fee": 52.25,
+      "service_fee": 76.0,
+      "total_fee": 128.25,
+      "status": "FINISHED"
+    },
+    "BILL-22B2F12503": {
+      "bill_id": "BILL-22B2F12503",
+      "car_id": "V21",
+      "pile_id": "F01",
+      "session_id": "SESSION-47F8F3362C",
+      "charged_amount": 35.0,
+      "start_time": "2026-06-17T23:30:00",
+      "end_time": "2026-06-18T00:40:00",
+      "duration_minutes": 70.0,
+      "charge_fee": 14.0,
+      "service_fee": 28.0,
+      "total_fee": 42.0,
+      "status": "FINISHED"
+    },
+    "BILL-4E81F1FACD": {
+      "bill_id": "BILL-4E81F1FACD",
+      "car_id": "V22",
+      "pile_id": "F02",
+      "session_id": "SESSION-2D3345F039",
+      "charged_amount": 70.0,
+      "start_time": "2026-06-18T00:35:00",
+      "end_time": "2026-06-18T02:55:00",
+      "duration_minutes": 140.0,
+      "charge_fee": 28.0,
+      "service_fee": 56.0,
+      "total_fee": 84.0,
+      "status": "FINISHED"
+    },
+    "BILL-A51981BFE2": {
+      "bill_id": "BILL-A51981BFE2",
+      "car_id": "V23",
+      "pile_id": "F02",
+      "session_id": "SESSION-1130E4756C",
+      "charged_amount": 40.0,
+      "start_time": "2026-06-18T02:55:00",
+      "end_time": "2026-06-18T04:15:00",
+      "duration_minutes": 80.0,
+      "charge_fee": 16.0,
+      "service_fee": 32.0,
+      "total_fee": 48.0,
+      "status": "FINISHED"
+    },
+    "BILL-ECD36317EF": {
+      "bill_id": "BILL-ECD36317EF",
+      "car_id": "EV-1001",
+      "pile_id": "F01",
+      "session_id": "SESSION-F8D65EE31B",
+      "charged_amount": 8.6176,
+      "start_time": "2026-06-17T10:24:16.116347",
+      "end_time": "2026-06-17T10:24:33.351481",
+      "duration_minutes": 1,
+      "charge_fee": 8.62,
+      "service_fee": 6.89,
+      "total_fee": 15.51,
+      "status": "FINISHED"
+    }
+  },
+  "details": {
+    "DETAIL-C8A97CFCB7": {
+      "detail_id": "DETAIL-C8A97CFCB7",
+      "bill_id": "BILL-5E2EC4ABFB",
+      "period_name": "谷时段",
+      "start_time": "2026-06-17T06:05:00",
+      "end_time": "2026-06-17T06:20:00",
+      "charged_amount": 2.5,
+      "charge_fee": 1.0,
+      "service_fee": 2.0,
+      "subtotal": 3.0
+    },
+    "DETAIL-0C240C8F29": {
+      "detail_id": "DETAIL-0C240C8F29",
+      "bill_id": "BILL-D44CC5DAF8",
+      "period_name": "谷时段",
+      "start_time": "2026-06-17T06:25:00",
+      "end_time": "2026-06-17T07:00:00",
+      "charged_amount": 5.8333,
+      "charge_fee": 2.33,
+      "service_fee": 4.67,
+      "subtotal": 7.0
+    },
+    "DETAIL-7862D96F78": {
+      "detail_id": "DETAIL-7862D96F78",
+      "bill_id": "BILL-D44CC5DAF8",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T07:00:00",
+      "end_time": "2026-06-17T08:25:00",
+      "charged_amount": 14.1667,
+      "charge_fee": 9.92,
+      "service_fee": 11.33,
+      "subtotal": 21.25
+    },
+    "DETAIL-FAC5305337": {
+      "detail_id": "DETAIL-FAC5305337",
+      "bill_id": "BILL-DFAE907D4B",
+      "period_name": "谷时段",
+      "start_time": "2026-06-17T06:30:00",
+      "end_time": "2026-06-17T07:00:00",
+      "charged_amount": 5.0,
+      "charge_fee": 2.0,
+      "service_fee": 4.0,
+      "subtotal": 6.0
+    },
+    "DETAIL-BE23789588": {
+      "detail_id": "DETAIL-BE23789588",
+      "bill_id": "BILL-DFAE907D4B",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T07:00:00",
+      "end_time": "2026-06-17T08:30:00",
+      "charged_amount": 15.0,
+      "charge_fee": 10.5,
+      "service_fee": 12.0,
+      "subtotal": 22.5
+    },
+    "DETAIL-B13D29DA93": {
+      "detail_id": "DETAIL-B13D29DA93",
+      "bill_id": "BILL-F934A556D1",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T08:30:00",
+      "end_time": "2026-06-17T09:30:00",
+      "charged_amount": 10.0,
+      "charge_fee": 7.0,
+      "service_fee": 8.0,
+      "subtotal": 15.0
+    },
+    "DETAIL-BEA603E3BF": {
+      "detail_id": "DETAIL-BEA603E3BF",
+      "bill_id": "BILL-C7308E2A20",
+      "period_name": "谷时段",
+      "start_time": "2026-06-17T06:15:00",
+      "end_time": "2026-06-17T07:00:00",
+      "charged_amount": 22.5,
+      "charge_fee": 9.0,
+      "service_fee": 18.0,
+      "subtotal": 27.0
+    },
+    "DETAIL-95DC31EADD": {
+      "detail_id": "DETAIL-95DC31EADD",
+      "bill_id": "BILL-C7308E2A20",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T07:00:00",
+      "end_time": "2026-06-17T10:00:00",
+      "charged_amount": 90.0,
+      "charge_fee": 63.0,
+      "service_fee": 72.0,
+      "subtotal": 135.0
+    },
+    "DETAIL-804C00FE3C": {
+      "detail_id": "DETAIL-804C00FE3C",
+      "bill_id": "BILL-C7308E2A20",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T10:00:00",
+      "end_time": "2026-06-17T10:15:00",
+      "charged_amount": 7.5,
+      "charge_fee": 7.5,
+      "service_fee": 6.0,
+      "subtotal": 13.5
+    },
+    "DETAIL-86DE5FA353": {
+      "detail_id": "DETAIL-86DE5FA353",
+      "bill_id": "BILL-4A721DC3D6",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T09:15:00",
+      "end_time": "2026-06-17T10:00:00",
+      "charged_amount": 7.5,
+      "charge_fee": 5.25,
+      "service_fee": 6.0,
+      "subtotal": 11.25
+    },
+    "DETAIL-1D0551F365": {
+      "detail_id": "DETAIL-1D0551F365",
+      "bill_id": "BILL-4A721DC3D6",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T10:00:00",
+      "end_time": "2026-06-17T10:15:00",
+      "charged_amount": 2.5,
+      "charge_fee": 2.5,
+      "service_fee": 2.0,
+      "subtotal": 4.5
+    },
+    "DETAIL-D8BA6139B9": {
+      "detail_id": "DETAIL-D8BA6139B9",
+      "bill_id": "BILL-D14D0F5732",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T08:25:00",
+      "end_time": "2026-06-17T10:00:00",
+      "charged_amount": 15.8333,
+      "charge_fee": 11.08,
+      "service_fee": 12.67,
+      "subtotal": 23.75
+    },
+    "DETAIL-1BAA892E7B": {
+      "detail_id": "DETAIL-1BAA892E7B",
+      "bill_id": "BILL-D14D0F5732",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T10:00:00",
+      "end_time": "2026-06-17T10:25:00",
+      "charged_amount": 4.1667,
+      "charge_fee": 4.17,
+      "service_fee": 3.33,
+      "subtotal": 7.5
+    },
+    "DETAIL-BE51AFF5B6": {
+      "detail_id": "DETAIL-BE51AFF5B6",
+      "bill_id": "BILL-27FF2BA478",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T09:30:00",
+      "end_time": "2026-06-17T10:00:00",
+      "charged_amount": 5.0,
+      "charge_fee": 3.5,
+      "service_fee": 4.0,
+      "subtotal": 7.5
+    },
+    "DETAIL-67C165258F": {
+      "detail_id": "DETAIL-67C165258F",
+      "bill_id": "BILL-27FF2BA478",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T10:00:00",
+      "end_time": "2026-06-17T10:30:00",
+      "charged_amount": 5.0,
+      "charge_fee": 5.0,
+      "service_fee": 4.0,
+      "subtotal": 9.0
+    },
+    "DETAIL-79E6014EE8": {
+      "detail_id": "DETAIL-79E6014EE8",
+      "bill_id": "BILL-F634011018",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T10:15:00",
+      "end_time": "2026-06-17T10:45:00",
+      "charged_amount": 5.0,
+      "charge_fee": 5.0,
+      "service_fee": 4.0,
+      "subtotal": 9.0
+    },
+    "DETAIL-A3D1BEE047": {
+      "detail_id": "DETAIL-A3D1BEE047",
+      "bill_id": "BILL-7B5BEAED70",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T10:25:00",
+      "end_time": "2026-06-17T11:10:00",
+      "charged_amount": 7.5,
+      "charge_fee": 7.5,
+      "service_fee": 6.0,
+      "subtotal": 13.5
+    },
+    "DETAIL-B854B9B5BA": {
+      "detail_id": "DETAIL-B854B9B5BA",
+      "bill_id": "BILL-4977B1CE14",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T10:30:00",
+      "end_time": "2026-06-17T12:30:00",
+      "charged_amount": 20.0,
+      "charge_fee": 20.0,
+      "service_fee": 16.0,
+      "subtotal": 36.0
+    },
+    "DETAIL-AC35D111E3": {
+      "detail_id": "DETAIL-AC35D111E3",
+      "bill_id": "BILL-92E1FD5317",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T11:10:00",
+      "end_time": "2026-06-17T12:40:00",
+      "charged_amount": 15.0,
+      "charge_fee": 15.0,
+      "service_fee": 12.0,
+      "subtotal": 27.0
+    },
+    "DETAIL-BE8685E0F9": {
+      "detail_id": "DETAIL-BE8685E0F9",
+      "bill_id": "BILL-E6321BE451",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T12:30:00",
+      "end_time": "2026-06-17T13:30:00",
+      "charged_amount": 10.0,
+      "charge_fee": 10.0,
+      "service_fee": 8.0,
+      "subtotal": 18.0
+    },
+    "DETAIL-1337A7C24F": {
+      "detail_id": "DETAIL-1337A7C24F",
+      "bill_id": "BILL-E5B5474CC0",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T10:15:00",
+      "end_time": "2026-06-17T13:45:00",
+      "charged_amount": 105.0,
+      "charge_fee": 105.0,
+      "service_fee": 84.0,
+      "subtotal": 189.0
+    },
+    "DETAIL-BEC268E67C": {
+      "detail_id": "DETAIL-BEC268E67C",
+      "bill_id": "BILL-3A193DF085",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T10:45:00",
+      "end_time": "2026-06-17T13:45:00",
+      "charged_amount": 30.0,
+      "charge_fee": 30.0,
+      "service_fee": 24.0,
+      "subtotal": 54.0
+    },
+    "DETAIL-F0CE444E0D": {
+      "detail_id": "DETAIL-F0CE444E0D",
+      "bill_id": "BILL-6C02510A7C",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T10:50:00",
+      "end_time": "2026-06-17T14:10:00",
+      "charged_amount": 100.0,
+      "charge_fee": 100.0,
+      "service_fee": 80.0,
+      "subtotal": 180.0
+    },
+    "DETAIL-F1B5A72838": {
+      "detail_id": "DETAIL-F1B5A72838",
+      "bill_id": "BILL-E3C163BCF3",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T13:45:00",
+      "end_time": "2026-06-17T15:00:00",
+      "charged_amount": 37.5,
+      "charge_fee": 37.5,
+      "service_fee": 30.0,
+      "subtotal": 67.5
+    },
+    "DETAIL-9FF43D5B61": {
+      "detail_id": "DETAIL-9FF43D5B61",
+      "bill_id": "BILL-E3C163BCF3",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T15:00:00",
+      "end_time": "2026-06-17T16:45:00",
+      "charged_amount": 52.5,
+      "charge_fee": 36.75,
+      "service_fee": 42.0,
+      "subtotal": 78.75
+    },
+    "DETAIL-C0F7E07015": {
+      "detail_id": "DETAIL-C0F7E07015",
+      "bill_id": "BILL-8F6F71CA9A",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T14:10:00",
+      "end_time": "2026-06-17T15:00:00",
+      "charged_amount": 25.0,
+      "charge_fee": 25.0,
+      "service_fee": 20.0,
+      "subtotal": 45.0
+    },
+    "DETAIL-07758A067A": {
+      "detail_id": "DETAIL-07758A067A",
+      "bill_id": "BILL-8F6F71CA9A",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T15:00:00",
+      "end_time": "2026-06-17T17:50:00",
+      "charged_amount": 85.0,
+      "charge_fee": 59.5,
+      "service_fee": 68.0,
+      "subtotal": 127.5
+    },
+    "DETAIL-E2D95A65D4": {
+      "detail_id": "DETAIL-E2D95A65D4",
+      "bill_id": "BILL-D3704C1F8B",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T16:45:00",
+      "end_time": "2026-06-17T18:00:00",
+      "charged_amount": 37.5,
+      "charge_fee": 26.25,
+      "service_fee": 30.0,
+      "subtotal": 56.25
+    },
+    "DETAIL-D15E6C2057": {
+      "detail_id": "DETAIL-D15E6C2057",
+      "bill_id": "BILL-D3704C1F8B",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T18:00:00",
+      "end_time": "2026-06-17T20:25:00",
+      "charged_amount": 72.5,
+      "charge_fee": 72.5,
+      "service_fee": 58.0,
+      "subtotal": 130.5
+    },
+    "DETAIL-241150A0B4": {
+      "detail_id": "DETAIL-241150A0B4",
+      "bill_id": "BILL-46525B775A",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T20:25:00",
+      "end_time": "2026-06-17T21:00:00",
+      "charged_amount": 17.5,
+      "charge_fee": 17.5,
+      "service_fee": 14.0,
+      "subtotal": 31.5
+    },
+    "DETAIL-2665705F3D": {
+      "detail_id": "DETAIL-2665705F3D",
+      "bill_id": "BILL-46525B775A",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T21:00:00",
+      "end_time": "2026-06-17T21:25:00",
+      "charged_amount": 12.5,
+      "charge_fee": 8.75,
+      "service_fee": 10.0,
+      "subtotal": 18.75
+    },
+    "DETAIL-FC99E14EAC": {
+      "detail_id": "DETAIL-FC99E14EAC",
+      "bill_id": "BILL-89472B9416",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T17:50:00",
+      "end_time": "2026-06-17T18:00:00",
+      "charged_amount": 5.0,
+      "charge_fee": 3.5,
+      "service_fee": 4.0,
+      "subtotal": 7.5
+    },
+    "DETAIL-6CF3F45C22": {
+      "detail_id": "DETAIL-6CF3F45C22",
+      "bill_id": "BILL-89472B9416",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T18:00:00",
+      "end_time": "2026-06-17T21:00:00",
+      "charged_amount": 90.0,
+      "charge_fee": 90.0,
+      "service_fee": 72.0,
+      "subtotal": 162.0
+    },
+    "DETAIL-21F76F16BF": {
+      "detail_id": "DETAIL-21F76F16BF",
+      "bill_id": "BILL-89472B9416",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T21:00:00",
+      "end_time": "2026-06-17T21:30:00",
+      "charged_amount": 15.0,
+      "charge_fee": 10.5,
+      "service_fee": 12.0,
+      "subtotal": 22.5
+    },
+    "DETAIL-C7F3640FF8": {
+      "detail_id": "DETAIL-C7F3640FF8",
+      "bill_id": "BILL-6ED39E887D",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T21:30:00",
+      "end_time": "2026-06-17T23:00:00",
+      "charged_amount": 45.0,
+      "charge_fee": 31.5,
+      "service_fee": 36.0,
+      "subtotal": 67.5
+    },
+    "DETAIL-1905315FA9": {
+      "detail_id": "DETAIL-1905315FA9",
+      "bill_id": "BILL-6ED39E887D",
+      "period_name": "谷时段",
+      "start_time": "2026-06-17T23:00:00",
+      "end_time": "2026-06-17T23:30:00",
+      "charged_amount": 15.0,
+      "charge_fee": 6.0,
+      "service_fee": 12.0,
+      "subtotal": 18.0
+    },
+    "DETAIL-9652499685": {
+      "detail_id": "DETAIL-9652499685",
+      "bill_id": "BILL-1B506E204B",
+      "period_name": "平时段",
+      "start_time": "2026-06-17T21:25:00",
+      "end_time": "2026-06-17T23:00:00",
+      "charged_amount": 47.5,
+      "charge_fee": 33.25,
+      "service_fee": 38.0,
+      "subtotal": 71.25
+    },
+    "DETAIL-0E0AD44232": {
+      "detail_id": "DETAIL-0E0AD44232",
+      "bill_id": "BILL-1B506E204B",
+      "period_name": "谷时段",
+      "start_time": "2026-06-17T23:00:00",
+      "end_time": "2026-06-18T00:00:00",
+      "charged_amount": 30.0,
+      "charge_fee": 12.0,
+      "service_fee": 24.0,
+      "subtotal": 36.0
+    },
+    "DETAIL-BE4A39B941": {
+      "detail_id": "DETAIL-BE4A39B941",
+      "bill_id": "BILL-1B506E204B",
+      "period_name": "谷时段",
+      "start_time": "2026-06-18T00:00:00",
+      "end_time": "2026-06-18T00:35:00",
+      "charged_amount": 17.5,
+      "charge_fee": 7.0,
+      "service_fee": 14.0,
+      "subtotal": 21.0
+    },
+    "DETAIL-8F274CAF43": {
+      "detail_id": "DETAIL-8F274CAF43",
+      "bill_id": "BILL-22B2F12503",
+      "period_name": "谷时段",
+      "start_time": "2026-06-17T23:30:00",
+      "end_time": "2026-06-18T00:00:00",
+      "charged_amount": 15.0,
+      "charge_fee": 6.0,
+      "service_fee": 12.0,
+      "subtotal": 18.0
+    },
+    "DETAIL-1819350939": {
+      "detail_id": "DETAIL-1819350939",
+      "bill_id": "BILL-22B2F12503",
+      "period_name": "谷时段",
+      "start_time": "2026-06-18T00:00:00",
+      "end_time": "2026-06-18T00:40:00",
+      "charged_amount": 20.0,
+      "charge_fee": 8.0,
+      "service_fee": 16.0,
+      "subtotal": 24.0
+    },
+    "DETAIL-8402753C05": {
+      "detail_id": "DETAIL-8402753C05",
+      "bill_id": "BILL-4E81F1FACD",
+      "period_name": "谷时段",
+      "start_time": "2026-06-18T00:35:00",
+      "end_time": "2026-06-18T02:55:00",
+      "charged_amount": 70.0,
+      "charge_fee": 28.0,
+      "service_fee": 56.0,
+      "subtotal": 84.0
+    },
+    "DETAIL-D0D5E76CA1": {
+      "detail_id": "DETAIL-D0D5E76CA1",
+      "bill_id": "BILL-A51981BFE2",
+      "period_name": "谷时段",
+      "start_time": "2026-06-18T02:55:00",
+      "end_time": "2026-06-18T04:15:00",
+      "charged_amount": 40.0,
+      "charge_fee": 16.0,
+      "service_fee": 32.0,
+      "subtotal": 48.0
+    },
+    "DETAIL-DC01FC8CCB": {
+      "detail_id": "DETAIL-DC01FC8CCB",
+      "bill_id": "BILL-ECD36317EF",
+      "period_name": "峰时段",
+      "start_time": "2026-06-17T10:24:16.116347",
+      "end_time": "2026-06-17T10:24:33.351481",
+      "charged_amount": 8.6176,
+      "charge_fee": 8.62,
+      "service_fee": 6.89,
+      "subtotal": 15.51
+    }
+  },
+  "faults": {
+    "FAULT-0A0C8F2FEE": {
+      "fault_id": "FAULT-0A0C8F2FEE",
+      "pile_id": "T01",
+      "fault_time": "2026-06-17T08:25:00",
+      "affected_cars": [
+        "V1",
+        "V17",
+        "V24"
+      ],
+      "charging_car_status": "故障中断",
+      "waiting_car_status": "已按priority完成重调度",
+      "handled": true,
+      "recovery_result": "充电桩已恢复并重新纳入候选集合",
+      "recover_time": "2026-06-17T09:15:00"
+    },
+    "FAULT-955E7CBE39": {
+      "fault_id": "FAULT-955E7CBE39",
+      "pile_id": "F01",
+      "fault_time": "2026-06-17T08:50:00",
+      "affected_cars": [
+        "V3",
+        "V7",
+        "V11"
+      ],
+      "charging_car_status": "故障中断",
+      "waiting_car_status": "已按priority完成重调度",
+      "handled": true,
+      "recovery_result": "充电桩已恢复并重新纳入候选集合",
+      "recover_time": "2026-06-17T10:50:00"
+    }
+  },
   "piles": {
     "F01": {
       "pile_id": "F01",
       "mode": "FAST",
-      "power": 60,
+      "power": 30,
       "state": "RUNNING",
       "queue_capacity": 3,
       "current_car_id": null,
-      "total_charge_num": 0,
-      "total_charge_time": 0.0,
-      "total_capacity": 0.0,
-      "last_report_time": "2026-06-10T22:01:34.372965"
+      "total_charge_num": 6,
+      "total_charge_time": 14.120585566666666,
+      "total_capacity": 423.617567,
+      "last_report_time": "2026-06-17T10:09:04.792324"
     },
     "F02": {
       "pile_id": "F02",
       "mode": "FAST",
-      "power": 60,
+      "power": 30,
       "state": "RUNNING",
       "queue_capacity": 3,
       "current_car_id": null,
-      "total_charge_num": 0,
-      "total_charge_time": 0.0,
-      "total_capacity": 0.0,
-      "last_report_time": "2026-06-10T22:01:34.372965"
+      "total_charge_num": 8,
+      "total_charge_time": 21.999999999999996,
+      "total_capacity": 660.0,
+      "last_report_time": "2026-06-17T10:09:04.792324"
     },
-    "F03": {
-      "pile_id": "F03",
-      "mode": "FAST",
-      "power": 60,
-      "state": "RUNNING",
-      "queue_capacity": 3,
-      "current_car_id": null,
-      "total_charge_num": 0,
-      "total_charge_time": 0.0,
-      "total_capacity": 0.0,
-      "last_report_time": "2026-06-10T22:01:34.372965"
-    },
-    "S01": {
-      "pile_id": "S01",
+    "T01": {
+      "pile_id": "T01",
       "mode": "SLOW",
-      "power": 7,
+      "power": 10,
       "state": "RUNNING",
       "queue_capacity": 3,
       "current_car_id": null,
-      "total_charge_num": 0,
-      "total_charge_time": 0.0,
-      "total_capacity": 0.0,
-      "last_report_time": "2026-06-10T22:01:34.372965"
+      "total_charge_num": 3,
+      "total_charge_time": 4.5,
+      "total_capacity": 45.0,
+      "last_report_time": "2026-06-17T10:09:04.792324"
     },
-    "S02": {
-      "pile_id": "S02",
+    "T02": {
+      "pile_id": "T02",
       "mode": "SLOW",
-      "power": 7,
+      "power": 10,
       "state": "RUNNING",
       "queue_capacity": 3,
       "current_car_id": null,
-      "total_charge_num": 0,
-      "total_charge_time": 0.0,
-      "total_capacity": 0.0,
-      "last_report_time": "2026-06-10T22:01:34.372965"
+      "total_charge_num": 5,
+      "total_charge_time": 6.5,
+      "total_capacity": 65.0,
+      "last_report_time": "2026-06-17T10:09:04.792324"
+    },
+    "T03": {
+      "pile_id": "T03",
+      "mode": "SLOW",
+      "power": 10,
+      "state": "RUNNING",
+      "queue_capacity": 3,
+      "current_car_id": null,
+      "total_charge_num": 5,
+      "total_charge_time": 7.0,
+      "total_capacity": 70.0,
+      "last_report_time": "2026-06-17T10:09:04.792324"
     }
   },
   "config": {
-    "peak_price": 1.2,
-    "normal_price": 0.85,
-    "valley_price": 0.55,
+    "peak_price": 1.0,
+    "normal_price": 0.7,
+    "valley_price": 0.4,
     "fast_service_rate": 0.8,
-    "slow_service_rate": 0.45
+    "slow_service_rate": 0.8
   },
   "global_queues": {
     "FAST": [],
@@ -159,8 +1908,8 @@
   "pile_queues": {
     "F01": [],
     "F02": [],
-    "F03": [],
-    "S01": [],
-    "S02": []
+    "T01": [],
+    "T02": [],
+    "T03": []
   }
 }

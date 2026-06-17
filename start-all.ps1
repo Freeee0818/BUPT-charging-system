@@ -30,6 +30,23 @@ function Test-PortListening {
     }
 }
 
+function Wait-ForPortListening {
+    param(
+        [int]$Port,
+        [int]$TimeoutSeconds = 30
+    )
+
+    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+    while ((Get-Date) -lt $deadline) {
+        if (Test-PortListening -Port $Port) {
+            return $true
+        }
+        Start-Sleep -Milliseconds 500
+    }
+
+    return $false
+}
+
 function Start-Backend {
     if (Test-PortListening -Port 8000) {
         Write-Host "Backend already listening on http://127.0.0.1:8000"
@@ -44,10 +61,21 @@ function Start-Backend {
         -RedirectStandardError (Join-Path $logsDir "backend.err.log") `
         -WindowStyle Hidden | Out-Null
 
-    Start-Sleep -Seconds 3
-
-    if (-not (Test-PortListening -Port 8000)) {
+    if (-not (Wait-ForPortListening -Port 8000 -TimeoutSeconds 30)) {
         throw "Backend failed to start on port 8000."
+    }
+}
+
+function Reset-BackendClockToRealtime {
+    try {
+        Invoke-RestMethod `
+            -Uri "http://127.0.0.1:8000/dev/time/reset" `
+            -Method Post `
+            -ContentType "application/json" `
+            -Body '{"start_time":null}' | Out-Null
+        Write-Host "Backend clock reset to realtime mode."
+    } catch {
+        Write-Warning "Backend started, but failed to reset clock mode: $($_.Exception.Message)"
     }
 }
 
@@ -77,14 +105,13 @@ function Start-Frontend {
         -RedirectStandardError (Join-Path $logsDir "frontend.err.log") `
         -WindowStyle Hidden | Out-Null
 
-    Start-Sleep -Seconds 5
-
-    if (-not (Test-PortListening -Port 5173)) {
+    if (-not (Wait-ForPortListening -Port 5173 -TimeoutSeconds 30)) {
         throw "Frontend failed to start on port 5173."
     }
 }
 
 Start-Backend
+Reset-BackendClockToRealtime
 Start-Frontend
 
 Write-Host ""

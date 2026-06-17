@@ -8,17 +8,16 @@ import {
   FileText,
   ListChecks,
   PlugZap,
-  ReceiptText,
   UsersRound,
 } from '@lucide/vue'
 import { useChargingStore } from '../composables/useChargingStore'
 
 const {
   state,
-  fee,
   driverSteps,
   submitRequest,
   updateDriverMode,
+  modifyAmount,
   cancelRequest,
   startCharging,
   endCharging,
@@ -73,7 +72,17 @@ onUnmounted(() => {
     <button class="primary wide" :disabled="state.loading" @click="submitRequest">
       {{ state.loading ? '处理中...' : '提交充电申请' }}
     </button>
-    <button class="ghost wide" :disabled="state.loading" @click="cancelRequest">取消当前申请</button>
+    <button v-if="state.driver.step === 'waiting'" class="outline wide" :disabled="state.loading" @click="modifyAmount">
+      修改充电量
+    </button>
+    <button
+      v-if="['waiting', 'pileQueue'].includes(state.driver.step)"
+      class="ghost wide"
+      :disabled="state.loading"
+      @click="cancelRequest"
+    >
+      取消当前申请
+    </button>
   </section>
 
   <section class="mobile-card">
@@ -83,24 +92,19 @@ onUnmounted(() => {
     </div>
     <div class="queue-summary">
       <div>
-        <Clock3 :size="24" />
+        <CircleGauge :size="24" />
         <span>当前状态</span>
-        <strong>{{ state.driver.step === 'finished' ? '已完成' : state.driver.step === 'charging' ? '充电中' : '等待中' }}</strong>
+        <strong>{{ state.driver.step === 'finished' ? '已完成' : state.driver.step === 'charging' ? '充电中' : state.driver.step === 'pileQueue' ? '桩前排队' : state.driver.step === 'waiting' ? '等候区' : '未申请' }}</strong>
       </div>
       <div>
         <ListChecks :size="24" />
-        <span>队列编号</span>
+        <span>排队号码</span>
         <strong>{{ state.driver.queueNo }}</strong>
       </div>
       <div>
         <UsersRound :size="24" />
         <span>前方等待车辆数</span>
         <strong>{{ state.driver.waitingCars }}</strong>
-      </div>
-      <div>
-        <CircleGauge :size="24" />
-        <span>预计等待时间</span>
-        <strong>{{ state.driver.waitMinutes }} 分钟</strong>
       </div>
     </div>
     <div class="timeline">
@@ -131,24 +135,14 @@ onUnmounted(() => {
         <div><dt>充电桩编号</dt><dd>{{ state.driver.pileId }}</dd></div>
         <div><dt>已充电量</dt><dd>{{ state.driver.chargedKwh }} kWh</dd></div>
         <div><dt>预计剩余时间</dt><dd>{{ state.driver.remainingMinutes }} 分钟</dd></div>
-        <div><dt>当前费用估算</dt><dd>{{ fee.total }} 元</dd></div>
+        <div><dt>充电费</dt><dd>{{ state.driver.chargeFee }} 元</dd></div>
+        <div><dt>服务费</dt><dd>{{ state.driver.serviceFee }} 元</dd></div>
+        <div><dt>当前费用合计</dt><dd>{{ state.driver.totalFee }} 元</dd></div>
       </dl>
     </div>
     <div class="action-row">
-      <button class="primary" :disabled="state.loading" @click="startCharging">开始充电</button>
-      <button class="outline" :disabled="state.loading" @click="endCharging">结束充电</button>
+      <button class="primary" :disabled="state.loading || state.driver.step !== 'pileQueue'" @click="startCharging">开始充电</button>
+      <button class="outline" :disabled="state.loading || state.driver.step !== 'charging'" @click="endCharging">结束充电</button>
     </div>
-  </section>
-
-  <section class="mobile-card">
-    <div class="card-title">
-      <ReceiptText :size="24" />
-      <h2>今日账单</h2>
-    </div>
-    <dl class="bill-lines">
-      <div><dt>充电费</dt><dd>{{ fee.energy }} 元</dd></div>
-      <div><dt>服务费</dt><dd>{{ fee.service }} 元</dd></div>
-      <div class="total"><dt>总费用</dt><dd>{{ fee.total }} 元</dd></div>
-    </dl>
   </section>
 </template>

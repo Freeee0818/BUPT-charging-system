@@ -35,11 +35,19 @@ class Scheduler:
             for pile in store.piles.values()
             if pile.mode == mode
             and pile.is_dispatch_candidate()
-            and len(store.pile_queues[pile.pile_id]) < pile.queue_capacity
+            and self.pile_occupancy(pile.pile_id) < pile.queue_capacity
         ]
         if not candidates:
             return None
-        return min(candidates, key=lambda pile: (self.estimated_finish_minutes(pile.pile_id), len(store.pile_queues[pile.pile_id]), pile.pile_id))
+        return min(candidates, key=lambda pile: (self.estimated_finish_minutes(pile.pile_id), self.pile_occupancy(pile.pile_id), pile.pile_id))
+
+    def pile_occupancy(self, pile_id: str) -> int:
+        """Cars occupying a pile slot: those queued plus the one charging.
+        The pile-front queue capacity counts the charging car (capacity 3 = 1 charging + 2 waiting)."""
+        occupancy = len(store.pile_queues[pile_id])
+        if store.piles[pile_id].current_car_id is not None:
+            occupancy += 1
+        return occupancy
 
     def estimated_finish_minutes(self, pile_id: str) -> float:
         pile = store.piles[pile_id]
@@ -52,6 +60,27 @@ class Scheduler:
         for request_id in store.pile_queues[pile_id]:
             total += store.requests[request_id].request_amount / pile.power * 60
         return total
+
+    def redispatch_requests(self, request_ids: list[str]) -> tuple[list[dict], list[str]]:
+        """Place the given requests directly into other piles' front queues (no waiting area).
+        Used for fault rescheduling: affected cars move pile→pile, never back to 等候区.
+        Returns (moved, leftover) where leftover couldn't fit anywhere right now."""
+        moved = []
+        leftover = []
+        for request_id in request_ids:
+            request = store.requests.get(request_id)
+            if not request:
+                continue
+            pile = self.choose_best_pile(request.request_mode)
+            if not pile:
+                leftover.append(request_id)
+                continue
+            store.pile_queues[pile.pile_id].append(request_id)
+            request.state = RequestState.IN_PILE_QUEUE
+            request.assigned_pile_id = pile.pile_id
+            request.queue_num = pile.pile_id
+            moved.append({"car_id": request.car_id, "pile_id": pile.pile_id})
+        return moved, leftover
 
     def queue_position(self, request_id: str) -> tuple[str, int]:
         for mode, queue in store.global_queues.items():

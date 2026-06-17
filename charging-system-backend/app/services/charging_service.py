@@ -1,12 +1,11 @@
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 from app.models.domain import ChargingRequest, ChargingSession, PileState, RequestState, new_id
 from app.repositories.memory_store import store
+from app.services import clock
 from app.services.billing_service import billing_service
 from app.services.scheduler import scheduler
 from app.services.utils import fail, iso, ok, parse_mode
-
-SIMULATED_TIME_SPEED = 60
 
 
 class ChargingService:
@@ -29,7 +28,7 @@ class ChargingService:
             request_mode=mode,
             state=RequestState.WAITING,
             queue_num="F-GLOBAL" if mode.value == "FAST" else "S-GLOBAL",
-            request_time=datetime.now(),
+            request_time=clock.now(),
         )
         store.requests[request.request_id] = request
         store.global_queues[mode].append(request.request_id)
@@ -40,6 +39,7 @@ class ChargingService:
             {
                 "car_position": index + 1 if index >= 0 else 0,
                 "car_state": request.state,
+                "queue_num": queue_num or request.queue_num,
                 "queue_Num": queue_num or request.queue_num,
                 "request_time": iso(request.request_time),
                 "schedule_result": moved,
@@ -81,7 +81,16 @@ class ChargingService:
         scheduler.dispatch_waiting(old_mode)
         moved = scheduler.dispatch_waiting(mode)
         store.save()
-        return ok({"car_id": car_id, "mode": mode, "schedule_result": moved}, "充电模式修改成功")
+        return ok(
+            {
+                "car_id": car_id,
+                "mode": mode,
+                "queue_num": request.queue_num,
+                "request_time": iso(request.request_time),
+                "schedule_result": moved,
+            },
+            "充电模式修改成功",
+        )
 
     def _unused_old_cancel_charging_request(self, car_id: str):
         request = store.get_active_request_by_car(car_id)
@@ -108,12 +117,52 @@ class ChargingService:
                     "request_amount": request.request_amount,
                     "request_mode": request.request_mode,
                     "state": request.state,
+                    "status": request.state,
                     "queue_num": request.queue_num,
                     "assigned_pile_id": request.assigned_pile_id,
+                    "pile_id": request.assigned_pile_id,
+                    "charge_pile_num": request.assigned_pile_id,
+                    "cancelled": request.state == RequestState.CANCELLED,
                     "request_time": iso(request.request_time),
+                    "bills": self._bills_for_request(request),
                 }
             )
-        return ok(rows, "充电请求历史查询成功")
+        return ok({"requests": rows}, "充电请求历史查询成功")
+
+    def _bills_for_request(self, request):
+        session_ids = {
+            session.session_id
+            for session in store.sessions.values()
+            if session.request_id == request.request_id
+        }
+        bills = []
+        for bill in store.bills.values():
+            if bill.session_id not in session_ids:
+                continue
+            pile = store.piles.get(bill.pile_id)
+            power = pile.power if pile else 0
+            charge_duration = round(bill.charged_amount / power, 2) if power else 0
+            detail_id = next(
+                (detail.detail_id for detail in store.details.values() if detail.bill_id == bill.bill_id),
+                bill.bill_id,
+            )
+            bills.append(
+                {
+                    "bill_id": bill.bill_id,
+                    "detail_id": detail_id,
+                    "car_id": bill.car_id,
+                    "charge_pile_num": bill.pile_id,
+                    "charge_amount": round(bill.charged_amount, 2),
+                    "charge_duration": charge_duration,
+                    "start_time": iso(bill.start_time),
+                    "end_time": iso(bill.end_time),
+                    "total_charge_fee": bill.charge_fee,
+                    "total_service_fee": bill.service_fee,
+                    "total_fee": bill.total_fee,
+                    "status": bill.status,
+                }
+            )
+        return bills
 
     def cancel_charging_request(self, car_id: str):
         request = store.get_active_request_by_car(car_id)
@@ -125,10 +174,10 @@ class ChargingService:
             if not session:
                 return fail("充电会话不存在，无法取消")
             pile = store.piles[session.pile_id]
-            elapsed_hours = max((datetime.now() - session.start_time).total_seconds() / 3600, 0) * SIMULATED_TIME_SPEED
+            elapsed_hours = max((clock.now() - session.start_time).total_seconds() / 3600, 0) * clock.speed()
             amount = min(max(session.charged_amount, elapsed_hours * pile.power), request.request_amount)
             session.charged_amount = amount
-            session.end_time = datetime.now()
+            session.end_time = clock.now()
             request.state = RequestState.CANCELLED
             pile.state = PileState.RUNNING
             pile.current_car_id = None
@@ -139,7 +188,13 @@ class ChargingService:
             moved = scheduler.dispatch_waiting(request.request_mode)
             store.save()
             return ok(
-                {"car_id": car_id, "request_id": request.request_id, "bill_id": bill.bill_id, "schedule_result": moved},
+                {
+                    "car_id": car_id,
+                    "request_id": request.request_id,
+                    "bill_id": bill.bill_id,
+                    "status": "CANCELLED",
+                    "schedule_result": moved,
+                },
                 "充电已取消，按已充电量计费",
             )
 
@@ -148,7 +203,10 @@ class ChargingService:
         request.state = RequestState.CANCELLED
         scheduler.dispatch_waiting(old_mode)
         store.save()
-        return ok({"car_id": car_id, "request_id": request.request_id}, "充电请求取消成功")
+        return ok(
+            {"car_id": car_id, "request_id": request.request_id, "status": "CANCELLED"},
+            "充电请求取消成功",
+        )
 
     def start_charging(self, car_id: str, charge_pile_num: str):
         pile = store.piles.get(charge_pile_num)
@@ -171,11 +229,21 @@ class ChargingService:
             car_id=car_id,
             pile_id=pile.pile_id,
             request_id=request.request_id,
-            start_time=datetime.now(),
+            start_time=clock.now(),
         )
         store.sessions[session.session_id] = session
         store.save()
-        return ok({"session_id": session.session_id}, "开始充电成功")
+        return ok(
+            {
+                "session_id": session.session_id,
+                "car_id": car_id,
+                "charge_pile_num": pile.pile_id,
+                "pile_id": pile.pile_id,
+                "start_time": iso(session.start_time),
+                "status": "CHARGING",
+            },
+            "开始充电成功",
+        )
 
     def query_charging_state(self, car_id: str):
         session = store.get_charging_session_by_car(car_id)
@@ -186,11 +254,11 @@ class ChargingService:
             return fail("车辆不存在充电中或已完成会话")
         pile = store.piles[session.pile_id]
         request = store.requests[session.request_id]
-        elapsed_hours = max((datetime.now() - session.start_time).total_seconds() / 3600, 0) * SIMULATED_TIME_SPEED
+        elapsed_hours = max((clock.now() - session.start_time).total_seconds() / 3600, 0) * clock.speed()
         charged_amount = min(max(session.charged_amount, elapsed_hours * pile.power), request.request_amount)
         session.charged_amount = charged_amount
         if charged_amount >= request.request_amount and request.state == RequestState.CHARGING:
-            session.end_time = datetime.now()
+            session.end_time = clock.now()
             request.state = RequestState.FINISHED
             pile.state = PileState.RUNNING
             pile.current_car_id = None
@@ -200,16 +268,24 @@ class ChargingService:
             if not any(bill.session_id == session.session_id for bill in store.bills.values()):
                 billing_service.create_bill(session, request, charged_amount)
         store.save()
-        charge_fee, service_fee, total_fee = billing_service.estimate_fee(request.request_mode, charged_amount)
+        charge_fee, service_fee, total_fee = billing_service.estimate_fee_segmented(
+            request.request_mode, charged_amount, session.start_time, clock.now()
+        )
         remaining_amount = max(request.request_amount - charged_amount, 0)
-        remaining_minutes = round(remaining_amount / pile.power * 60 / SIMULATED_TIME_SPEED, 2)
+        remaining_minutes = round(remaining_amount / pile.power * 60 / clock.speed(), 2)
+        remaining_time = round(remaining_amount / pile.power, 2) if pile.power else 0
         return ok(
             {
+                "car_id": car_id,
+                "charge_pile_num": session.pile_id,
                 "charging_state": request.state,
+                "status": request.state,
                 "charged_amount": round(charged_amount, 2),
+                "remaining_amount": round(remaining_amount, 2),
                 "start_time": iso(session.start_time),
-                "estimated_end_time": iso(datetime.now() + timedelta(minutes=remaining_minutes)),
+                "estimated_end_time": iso(clock.now() + timedelta(minutes=remaining_minutes)),
                 "remaining_minutes": remaining_minutes,
+                "remaining_time": remaining_time,
                 "charge_fee": charge_fee,
                 "service_fee": service_fee,
                 "total_fee": total_fee,
@@ -223,12 +299,12 @@ class ChargingService:
             return fail("车辆与充电桩不匹配或不存在充电会话")
         request = store.requests[session.request_id]
         pile = store.piles[session.pile_id]
-        elapsed_hours = max((datetime.now() - session.start_time).total_seconds() / 3600, 0) * SIMULATED_TIME_SPEED
+        elapsed_hours = max((clock.now() - session.start_time).total_seconds() / 3600, 0) * clock.speed()
         current_amount = min(max(session.charged_amount, elapsed_hours * pile.power), request.request_amount)
         amount = charged_amount if charged_amount is not None else current_amount
         amount = min(amount, request.request_amount)
         session.charged_amount = amount
-        session.end_time = datetime.now()
+        session.end_time = clock.now()
         request.state = RequestState.FINISHED
         pile.state = PileState.RUNNING
         pile.current_car_id = None
@@ -238,7 +314,29 @@ class ChargingService:
         bill = billing_service.create_bill(session, request, amount)
         moved = scheduler.dispatch_waiting(request.request_mode)
         store.save()
-        return ok({"bill_id": bill.bill_id, "schedule_result": moved}, "结束充电并计费成功")
+        charge_duration = round(amount / pile.power, 2) if pile.power else 0
+        detail_id = next(
+            (detail.detail_id for detail in store.details.values() if detail.bill_id == bill.bill_id),
+            bill.bill_id,
+        )
+        return ok(
+            {
+                "bill_id": bill.bill_id,
+                "detail_id": detail_id,
+                "car_id": car_id,
+                "charge_pile_num": pile.pile_id,
+                "charged_amount": round(amount, 2),
+                "charge_duration": charge_duration,
+                "start_time": iso(session.start_time),
+                "end_time": iso(session.end_time),
+                "charge_fee": bill.charge_fee,
+                "service_fee": bill.service_fee,
+                "total_fee": bill.total_fee,
+                "status": "FINISHED",
+                "schedule_result": moved,
+            },
+            "结束充电并计费成功",
+        )
 
 
 charging_service = ChargingService()

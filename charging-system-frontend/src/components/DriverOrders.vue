@@ -76,11 +76,13 @@ onMounted(() => {
       <span>{{ selectedOrder.status }}</span>
     </div>
     <dl class="bill-lines">
+      <div><dt>详单编号</dt><dd>{{ selectedOrder.detailId }}</dd></div>
       <div><dt>车辆编号</dt><dd>{{ selectedOrder.carId }}</dd></div>
-      <div><dt>充电桩</dt><dd>{{ selectedOrder.pileId }}</dd></div>
+      <div><dt>充电桩编号</dt><dd>{{ selectedOrder.pileId }}</dd></div>
       <div><dt>充电模式</dt><dd>{{ selectedOrder.mode }}</dd></div>
       <div><dt>目标充电量</dt><dd>{{ selectedOrder.targetAmount }} kWh</dd></div>
       <div><dt>实际充电量</dt><dd>{{ selectedOrder.amount }} kWh</dd></div>
+      <div><dt>充电时长</dt><dd>{{ selectedOrder.duration }} 小时</dd></div>
       <div><dt>充电费</dt><dd>{{ selectedOrder.energyFee.toFixed(2) }} 元</dd></div>
       <div><dt>服务费</dt><dd>{{ selectedOrder.serviceFee.toFixed(2) }} 元</dd></div>
       <div class="total"><dt>总费用</dt><dd>{{ selectedOrder.total.toFixed(2) }} 元</dd></div>

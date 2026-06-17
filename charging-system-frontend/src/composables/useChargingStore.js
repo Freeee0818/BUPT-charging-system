@@ -1,15 +1,6 @@
 import { computed, reactive } from 'vue'
-import {
-  initialDispatch,
-  initialFault,
-  initialOrders,
-  initialPiles,
-  initialPricing,
-  initialQueue,
-} from '../data/mockData'
+import { initialParams, initialPiles } from '../data/mockData'
 import { chargingApi } from '../api/chargingApi'
-
-const pileIds = ['F01', 'F02', 'F03', 'S01', 'S02']
 
 const driverSteps = [
   { key: 'submitted', label: '提交申请' },
@@ -23,94 +14,123 @@ const statusMeta = {
   OFF: { text: '关闭', className: 'neutral' },
   POWER_ON: { text: '待运行', className: 'info' },
   RUNNING: { text: '运行中', className: 'success' },
-  BUSY: { text: '运行中', className: 'success' },
+  BUSY: { text: '充电中', className: 'success' },
   FAULT: { text: '故障', className: 'danger' },
+}
+
+const emptyFault = {
+  id: '',
+  pileId: '',
+  time: '',
+  recoverTime: '',
+  status: '',
+  affectedCars: [],
+  handled: true,
 }
 
 const state = reactive({
   loading: false,
   error: '',
   report: null,
+  reportRange: { start: today(), end: today() },
   driver: {
-    carId: 'EV-1024',
+    carId: 'EV-1001',
     mode: 'fast',
     amount: 30,
     batteryCapacity: 60,
     queueNo: '-',
     waitingCars: 0,
-    waitMinutes: 0,
-    pileId: 'F01',
+    step: 'submitted',
+    pileId: '-',
     chargedKwh: 0,
     progress: 0,
     remainingMinutes: 0,
-    step: 'submitted',
-    message: '已进入快充全局等待队列',
+    chargeFee: 0,
+    serviceFee: 0,
+    totalFee: 0,
+    message: '请提交充电申请',
   },
   user: {
     isLoggedIn: false,
     name: '未登录用户',
-    phone: '',
-    carId: 'EV-1024',
-    plateNo: '京A EV1024',
+    carId: 'EV-1001',
     batteryCapacity: 60,
   },
-  piles: initialPiles.map((item) => ({ ...item })),
-  queue: initialQueue.map((item) => ({ ...item })),
+  piles: initialPiles.map((item) => ({ ...item, queueCars: [] })),
+  pileQueue: [],
+  waitingArea: { fast: [], slow: [] },
+  allDetails: [],
   faults: [],
-  fault: { ...initialFault },
-  dispatchResults: initialDispatch.map((item) => ({ ...item })),
-  pricing: { ...initialPricing },
-  cancelledOrders: [],
-  orders: initialOrders.map((item) => ({ ...item })),
+  fault: { ...emptyFault },
+  dispatchResults: [],
+  params: { ...initialParams },
+  orders: [],
 })
-
-const fee = computed(() => {
-  const energy = state.driver.chargedKwh * currentEnergyPrice()
-  const serviceRate = state.driver.mode === 'fast' ? state.pricing.fastService : state.pricing.slowService
-  const service = state.driver.chargedKwh * serviceRate
-  return {
-    energy: Number(energy.toFixed(2)),
-    service: Number(service.toFixed(2)),
-    total: Number((energy + service).toFixed(2)),
-  }
-})
-
-function currentEnergyPrice(date = new Date()) {
-  const minutes = date.getHours() * 60 + date.getMinutes()
-  if (minutes >= 23 * 60 || minutes < 7 * 60) {
-    return state.pricing.valley
-  }
-  if ((minutes >= 10 * 60 && minutes < 15 * 60) || (minutes >= 18 * 60 && minutes < 21 * 60)) {
-    return state.pricing.peak
-  }
-  return state.pricing.normal
-}
 
 const activeFaults = computed(() => state.faults.filter((fault) => !fault.handled).length)
 
-const emptyFault = {
-  id: '',
-  pileId: '',
-  time: '',
-  type: '',
-  affectedCars: [],
-  chargingCarStatus: '',
-  waitingCarStatus: '',
-  handled: true,
-  recoveryResult: '',
+function today() {
+  return new Date().toISOString().slice(0, 10)
 }
+
+function round2(value) {
+  return Number((Number(value) || 0).toFixed(2))
+}
+
+function toApiMode(mode) {
+  return mode === 'fast' ? 'FAST' : 'SLOW'
+}
+
+function toUiMode(mode) {
+  return mode === 'FAST' || mode === '快充' ? 'fast' : 'slow'
+}
+
+function modeLabel(mode) {
+  return toUiMode(mode) === 'fast' ? '快充' : '慢充'
+}
+
+function toStep(carState) {
+  switch (carState) {
+    case 'WAITING':
+      return 'waiting'
+    case 'IN_PILE_QUEUE':
+      return 'pileQueue'
+    case 'CHARGING':
+      return 'charging'
+    case 'FINISHED':
+      return 'finished'
+    default:
+      return 'submitted'
+  }
+}
+
+function withLoading(action) {
+  return async (...args) => {
+    state.loading = true
+    state.error = ''
+    try {
+      return await action(...args)
+    } catch (error) {
+      state.error = error.message || '接口调用失败'
+      state.driver.message = state.error
+      return null
+    } finally {
+      state.loading = false
+    }
+  }
+}
+
+// ---------------- 故障映射 ----------------
 
 function mapFaultRecord(record) {
   return {
-    id: record.fault_id ?? `${record.pile_id}-${record.fault_time}`,
+    id: record.fault_id,
     pileId: record.pile_id,
     time: record.fault_time,
-    type: '设备故障',
-    affectedCars: record.affected_cars ?? [],
-    chargingCarStatus: record.charging_car_status ?? '',
-    waitingCarStatus: record.waiting_car_status ?? '',
-    handled: Boolean(record.handled),
-    recoveryResult: record.recovery_result ?? '',
+    recoverTime: record.recover_time ?? '',
+    status: record.status,
+    affectedCars: record.affected_car_ids ?? [],
+    handled: record.status === 'RECOVERED',
   }
 }
 
@@ -133,421 +153,318 @@ function syncSelectedFault() {
     state.fault = { ...emptyFault }
     return
   }
-
-  const currentId = state.fault?.id
-  const currentPileId = state.fault?.pileId
-  const currentTime = state.fault?.time
-  const existing = state.faults.find((fault) => {
-    if (currentId) return fault.id === currentId
-    return fault.pileId === currentPileId && fault.time === currentTime
-  })
+  const existing = state.faults.find((fault) => fault.id === state.fault?.id)
   state.fault = existing ? { ...existing } : { ...state.faults[0] }
 }
 
 function selectFault(fault) {
-  if (!fault) {
-    state.fault = { ...emptyFault }
-    return
-  }
-  state.fault = { ...fault }
+  state.fault = fault ? { ...fault } : { ...emptyFault }
 }
 
-function withLoading(action) {
-  return async (...args) => {
-    state.loading = true
-    state.error = ''
-    try {
-      return await action(...args)
-    } catch (error) {
-      state.error = error.message || '接口调用失败'
-      state.driver.message = state.error
-      return null
-    } finally {
-      state.loading = false
+// ---------------- 订单（详单）映射 ----------------
+
+function mapHistoryToOrders(requests) {
+  const orders = []
+  for (const req of requests) {
+    const modeText = modeLabel(req.request_mode)
+    if (req.bills && req.bills.length) {
+      for (const bill of req.bills) {
+        orders.push({
+          id: bill.bill_id,
+          detailId: bill.detail_id ?? bill.bill_id,
+          carId: bill.car_id,
+          pileId: bill.charge_pile_num,
+          mode: modeText,
+          status: '已完成',
+          statusKey: 'finished',
+          targetAmount: req.request_amount,
+          amount: round2(bill.charge_amount),
+          duration: round2(bill.charge_duration),
+          startedAt: bill.start_time,
+          endedAt: bill.end_time,
+          energyFee: round2(bill.total_charge_fee),
+          serviceFee: round2(bill.total_service_fee),
+          total: round2(bill.total_fee),
+        })
+      }
+      continue
     }
+    if (req.status === 'CANCELLED' || req.cancelled) {
+      orders.push(buildOpenOrder(req, modeText, '已取消', 'cancelled'))
+      continue
+    }
+    if (req.status === 'CHARGING' || req.status === 'FAULT_INTERRUPTED') {
+      orders.push(buildOpenOrder(req, modeText, '充电中', 'charging'))
+      continue
+    }
+    orders.push(buildOpenOrder(req, modeText, '排队中', 'queue'))
   }
+  return orders
 }
 
-function toApiMode(mode) {
-  return mode === 'fast' ? 'FAST' : 'SLOW'
-}
-
-function toUiMode(mode) {
-  return mode === 'FAST' || mode === '快充' ? 'fast' : 'slow'
-}
-
-function toStep(backendState) {
-  if (backendState === 'IN_PILE_QUEUE') return 'pileQueue'
-  if (backendState === 'CHARGING') return 'charging'
-  if (backendState === 'FINISHED') return 'finished'
-  return 'waiting'
-}
-
-function modeLabel(mode) {
-  return mode === 'fast' || mode === 'FAST' ? '快充' : '慢充'
-}
-
-function today() {
-  return new Date().toISOString().slice(0, 10)
-}
-
-function mapBillToOrder(bill) {
+function buildOpenOrder(req, modeText, statusText, statusKey) {
   return {
-    id: bill.bill_id,
-    requestId: bill.request_id,
-    carId: bill.car_id,
-    pileId: bill.pile_id,
-    mode: bill.pile_id?.startsWith('S') ? '慢充' : '快充',
-    status: '已完成',
-    amount: bill.charged_amount,
-    targetAmount: bill.charged_amount,
-    startedAt: bill.start_time,
-    endedAt: bill.end_time,
-    energyFee: bill.charge_fee,
-    serviceFee: bill.service_fee,
-    total: bill.total_fee,
-  }
-}
-
-function mapBillToOrderForList(bill) {
-  return {
-    id: bill.bill_id,
-    requestId: bill.request_id,
-    carId: bill.car_id,
-    pileId: bill.pile_id,
-    mode: bill.pile_id?.startsWith('S') ? '慢充' : '快充',
-    status: bill.status === 'CANCELLED' ? '已取消' : '已完成',
-    statusKey: bill.status === 'CANCELLED' ? 'cancelled' : 'finished',
-    amount: bill.charged_amount,
-    targetAmount: bill.charged_amount,
-    startedAt: bill.start_time,
-    endedAt: bill.end_time,
-    energyFee: bill.charge_fee,
-    serviceFee: bill.service_fee,
-    total: bill.total_fee,
-  }
-}
-
-function mapRequestToOrder(request) {
-  const statusMap = {
-    WAITING: '排队中',
-    IN_PILE_QUEUE: '排队中',
-    CHARGING: '充电中',
-    FAULT_INTERRUPTED: '充电中',
-    CANCELLED: '已取消',
-  }
-  const statusKeyMap = {
-    WAITING: 'queue',
-    IN_PILE_QUEUE: 'queue',
-    CHARGING: 'charging',
-    FAULT_INTERRUPTED: 'charging',
-    CANCELLED: 'cancelled',
-  }
-  return {
-    id: request.request_id,
-    carId: request.car_id,
-    pileId: request.assigned_pile_id || request.queue_num || '-',
-    mode: modeLabel(toUiMode(request.request_mode)),
-    status: statusMap[request.state] ?? request.state,
-    statusKey: statusKeyMap[request.state] ?? request.state,
+    id: req.request_id,
+    detailId: '-',
+    carId: state.driver.carId,
+    pileId: req.charge_pile_num || req.pile_id || '-',
+    mode: modeText,
+    status: statusText,
+    statusKey,
+    targetAmount: req.request_amount,
     amount: 0,
-    targetAmount: request.request_amount,
-    startedAt: request.request_time,
-    endedAt: request.state === 'CANCELLED' ? request.request_time : '',
+    duration: 0,
+    startedAt: req.started_at || req.request_time || '',
+    endedAt: req.ended_at || '',
     energyFee: 0,
     serviceFee: 0,
     total: 0,
   }
 }
 
-function applyChargingFeesToOrder(order, data) {
-  order.amount = data.charged_amount ?? order.amount
-  order.energyFee = data.charge_fee ?? order.energyFee
-  order.serviceFee = data.service_fee ?? order.serviceFee
-  order.total = data.total_fee ?? order.total
+// ---------------- 等候区 / 全量详单（管理端） ----------------
+
+function tariffLabel(type) {
+  if (type === 'PEAK') return '峰时'
+  if (type === 'VALLEY') return '谷时'
+  return '平时'
 }
 
-function syncCurrentOrder() {
-  const current = state.orders.find((item) => item.id === 'CURRENT')
-  if (!current) {
-    state.orders.unshift({
-      id: 'CURRENT',
-      carId: state.driver.carId,
-      pileId: state.driver.pileId,
-      mode: modeLabel(state.driver.mode),
-      status: '排队中',
-      statusKey: 'queue',
-      amount: state.driver.chargedKwh,
-      targetAmount: state.driver.amount,
-      startedAt: '',
-      endedAt: '',
-      energyFee: fee.value.energy,
-      serviceFee: fee.value.service,
-      total: fee.value.total,
-    })
-    return
+function mapWaitingCar(car) {
+  return {
+    carId: car.car_id ?? car.car_Id ?? '-',
+    capacity: car.car_capacity ?? car.car_Capacity ?? null,
+    amount: car.request_amount ?? car.Request_Amount ?? 0,
+    wait: round2(car.wait_time ?? car.waitTime ?? 0),
   }
-  current.carId = state.driver.carId
-  current.pileId = state.driver.pileId
-  current.mode = modeLabel(state.driver.mode)
-  current.status = state.driver.step === 'finished' ? '已完成' : state.driver.step === 'charging' ? '充电中' : '排队中'
-  current.statusKey = state.driver.step === 'finished' ? 'finished' : state.driver.step === 'charging' ? 'charging' : 'queue'
-  current.amount = state.driver.chargedKwh
-  current.targetAmount = state.driver.amount
-  current.energyFee = fee.value.energy
-  current.serviceFee = fee.value.service
-  current.total = fee.value.total
+}
+
+function mapDetailRecord(detail) {
+  return {
+    detailId: detail.detail_id,
+    billId: detail.bill_id,
+    carId: detail.car_id,
+    pileId: detail.charge_pile_num,
+    amount: round2(detail.charge_amount),
+    duration: round2(detail.charge_duration),
+    chargeFee: round2(detail.charge_fee),
+    serviceFee: round2(detail.service_fee),
+    subtotal: round2(detail.subtotal_fee),
+    tariff: tariffLabel(detail.tariff_type),
+    tariffKey: detail.tariff_type,
+    startedAt: detail.start_time,
+    endedAt: detail.end_time,
+    date: detail.date,
+  }
+}
+
+// ---------------- 充电桩映射 ----------------
+
+function applyPileState(pile, data) {
+  pile.status = data.working_state ?? pile.status
+  pile.currentCar = data.current_car_id ?? null
+  pile.chargedCount = data.total_charge_num ?? 0
+  pile.chargedHours = round2(data.total_charge_time)
+  pile.chargedKwh = round2(data.total_capacity)
+  pile.queueLength = data.queue_length ?? 0
+}
+
+// ---------------- 车主状态 ----------------
+
+function resetDriverProgress() {
+  state.driver.chargedKwh = 0
+  state.driver.progress = 0
+  state.driver.remainingMinutes = 0
+  state.driver.chargeFee = 0
+  state.driver.serviceFee = 0
+  state.driver.totalFee = 0
+}
+
+function resetDriverIdle() {
+  state.driver.step = 'submitted'
+  state.driver.queueNo = '-'
+  state.driver.waitingCars = 0
+  state.driver.pileId = '-'
+  resetDriverProgress()
 }
 
 function applyCarState(data) {
-  state.driver.waitingCars = data.car_Number_before_position ?? 0
-  state.driver.queueNo = data.queue_Num || state.driver.queueNo
-  state.driver.step = toStep(data.car_state)
-  if (data.queue_Num && !data.queue_Num.includes('GLOBAL')) {
-    state.driver.pileId = data.queue_Num
+  state.driver.waitingCars = data.car_number_before_position ?? 0
+  if (data.queue_num) {
+    state.driver.queueNo = data.queue_num
   }
-  state.driver.message = `状态已同步：${data.car_state}`
-  syncCurrentOrder()
+  state.driver.step = toStep(data.car_state)
 }
 
 function applyChargingState(data) {
-  state.driver.step = toStep(data.charging_state)
-  state.driver.chargedKwh = data.charged_amount ?? state.driver.chargedKwh
-  state.driver.remainingMinutes = data.remaining_minutes ?? state.driver.remainingMinutes
-  state.driver.progress = Math.min(100, Math.round((state.driver.chargedKwh / state.driver.amount) * 100))
-  syncCurrentOrder()
-  const current = state.orders.find((item) => item.id === 'CURRENT' || item.statusKey === 'charging')
-  if (current) {
-    applyChargingFeesToOrder(current, data)
+  const charged = data.charged_amount ?? 0
+  const remaining = data.remaining_amount ?? 0
+  const total = charged + remaining
+  state.driver.chargedKwh = round2(charged)
+  state.driver.progress = total > 0 ? Math.min(100, Math.round((charged / total) * 100)) : 0
+  state.driver.remainingMinutes = Math.max(0, Math.round((data.remaining_time ?? 0) * 60))
+  state.driver.chargeFee = round2(data.charge_fee)
+  state.driver.serviceFee = round2(data.service_fee)
+  state.driver.totalFee = round2(data.total_fee)
+  if (data.charge_pile_num) {
+    state.driver.pileId = data.charge_pile_num
   }
+  state.driver.step = 'charging'
 }
 
-function applyPileState(pile, data) {
-  pile.status = data.workingState
-  pile.currentCar = data.current_car_id
-  pile.queue = data.queue ?? []
-  pile.queueCapacity = data.queue_capacity
-  pile.chargedCount = data.TotalChargeNum
-  pile.chargedHours = data.TotalChargeTime
-  pile.chargedKwh = data.TotalCapacity
-  pile.lastReport = data.last_report_time
-}
-
-async function refreshCarState() {
-  const result = await chargingApi.queryCarState({ car_id: state.driver.carId })
-  applyCarState(result.data)
+function pickActiveRequest(requests) {
+  return requests.find((req) =>
+    ['WAITING', 'IN_PILE_QUEUE', 'CHARGING', 'FAULT_INTERRUPTED'].includes(req.status),
+  )
 }
 
 async function refreshDriverState() {
+  let active = false
   try {
-    await refreshCarState()
-    if (state.driver.step === 'charging') {
+    const result = await chargingApi.queryCarState({ car_id: state.driver.carId })
+    applyCarState(result.data)
+    active = true
+  } catch {
+    resetDriverIdle()
+  }
+  if (active) {
+    try {
+      const history = await chargingApi.requestHistory({ car_id: state.driver.carId })
+      const req = pickActiveRequest(history.data.requests ?? [])
+      state.driver.pileId = req?.charge_pile_num || req?.pile_id || '-'
+    } catch {
+      // history is best-effort; queue state already drives the timeline
+    }
+  }
+  if (state.driver.step === 'charging') {
+    try {
       const result = await chargingApi.queryChargingState({ car_id: state.driver.carId })
       applyChargingState(result.data)
+    } catch {
+      // charging-state poll can race with completion
     }
-  } catch {
-    // No active request is a valid idle state on the demo landing page.
   }
 }
 
-const loadAdminSnapshotLegacy = withLoading(async () => {
-  await Promise.all(
-    state.piles.map(async (pile) => {
-      const result = await chargingApi.queryPileState({ pile_id: pile.id })
-      applyPileState(pile, result.data)
-    }),
-  )
-  const faults = await chargingApi.queryFaultAlert({ admin_id: 'admin' })
-  if (faults.data?.length) {
-    const first = faults.data[0]
-    state.fault = {
-      pileId: first.pile_id,
-      time: first.fault_time,
-      type: '设备故障',
-      affectedCars: first.affected_cars,
-      chargingCarStatus: first.charging_car_status,
-      waitingCarStatus: first.waiting_car_status,
-      handled: first.handled,
-    }
-  }
-})
-
-const loadAdminSnapshot = withLoading(async () => {
-  await Promise.all(
-    state.piles.map(async (pile) => {
-      const result = await chargingApi.queryPileState({ pile_id: pile.id })
-      applyPileState(pile, result.data)
-    }),
-  )
-  const faults = await chargingApi.queryFaultAlert({ admin_id: 'admin' })
-  state.faults = sortFaults((faults.data ?? []).map(mapFaultRecord))
-  syncSelectedFault()
-})
-
 const submitRequest = withLoading(async () => {
-  await chargingApi.submitRequest({
+  const result = await chargingApi.submitRequest({
     car_id: state.driver.carId,
     request_amount: state.driver.amount,
     request_mode: toApiMode(state.driver.mode),
   })
-  await refreshCarState()
+  if (result.data?.queue_num) {
+    state.driver.queueNo = result.data.queue_num
+  }
+  await refreshDriverState()
   state.driver.message = `已提交${modeLabel(state.driver.mode)}申请，目标充电量 ${state.driver.amount} kWh`
 })
 
 const updateDriverMode = withLoading(async (mode) => {
-  const previous = state.driver.mode
-  state.driver.mode = mode
-  try {
+  if (state.driver.mode === mode) return
+  if (state.driver.step === 'waiting') {
     await chargingApi.modifyMode({ car_id: state.driver.carId, mode: toApiMode(mode) })
-    await refreshCarState()
-  } catch (error) {
     state.driver.mode = mode
-    if (state.driver.step !== 'waiting' && state.driver.step !== 'pileQueue') {
-      state.driver.step = 'submitted'
-    }
-    state.driver.message = previous === mode ? '充电模式未变化' : '充电模式已修改，提交后进入新队列'
+    await refreshDriverState()
+    state.driver.message = '充电模式已修改，已重新排到对应队列末尾'
+  } else if (state.driver.step === 'pileQueue' || state.driver.step === 'charging') {
+    state.driver.message = '充电区不可修改模式，请先取消申请'
+  } else {
+    state.driver.mode = mode
   }
-  syncCurrentOrder()
 })
 
-const cancelRequestLegacy = withLoading(async () => {
-  await chargingApi.cancelRequest({ car_id: state.driver.carId })
-  state.driver.step = 'submitted'
-  state.driver.waitingCars = 0
-  state.driver.waitMinutes = 0
-  state.driver.message = '当前充电申请已取消'
-  syncCurrentOrder()
+const modifyAmount = withLoading(async () => {
+  await chargingApi.modifyAmount({ car_id: state.driver.carId, amount: state.driver.amount })
+  await refreshDriverState()
+  state.driver.message = `充电量已修改为 ${state.driver.amount} kWh`
 })
 
 const cancelRequest = withLoading(async () => {
-  const result = await chargingApi.cancelRequest({ car_id: state.driver.carId })
-  if (result.data?.bill_id) {
-    state.driver.step = 'submitted'
-    state.driver.waitingCars = 0
-    state.driver.waitMinutes = 0
-    state.driver.queueNo = '-'
-    state.driver.remainingMinutes = 0
-    state.driver.message = '充电已取消，账单按已充电量生成'
-    await loadBills()
-    await loadAdminSnapshot()
-    return
-  }
-  const order = {
-    id: result.data?.request_id ?? `CANCELLED-${Date.now()}`,
-    carId: state.driver.carId,
-    pileId: state.driver.pileId || '-',
-    mode: modeLabel(state.driver.mode),
-    status: '已取消',
-    statusKey: 'cancelled',
-    amount: 0,
-    targetAmount: state.driver.amount,
-    startedAt: '',
-    endedAt: new Date().toLocaleString(),
-    energyFee: 0,
-    serviceFee: 0,
-    total: 0,
-  }
-  state.cancelledOrders = [order, ...state.cancelledOrders.filter((item) => item.id !== order.id)]
-  state.orders = [order, ...state.orders.filter((item) => item.id !== 'CURRENT' && item.id !== order.id)]
-  state.driver.step = 'submitted'
-  state.driver.waitingCars = 0
-  state.driver.waitMinutes = 0
-  state.driver.queueNo = '-'
-  state.driver.message = '当前充电申请已取消，取消订单不计费'
+  await chargingApi.cancelRequest({ car_id: state.driver.carId })
+  resetDriverIdle()
+  state.driver.message = '充电申请已取消'
+  await loadBills()
 })
 
 const startCharging = withLoading(async () => {
-  await chargingApi.startCharging({
-    car_id: state.driver.carId,
-    charge_pile_num: state.driver.pileId,
-  })
-  const result = await chargingApi.queryChargingState({ car_id: state.driver.carId })
-  applyChargingState(result.data)
-  state.driver.message = `${state.driver.pileId} 已启动充电会话`
-  await loadBills()
-  await loadAdminSnapshot()
+  let pileNum = state.driver.pileId
+  if (!pileNum || pileNum === '-') {
+    await refreshDriverState()
+    pileNum = state.driver.pileId
+  }
+  await chargingApi.startCharging({ car_id: state.driver.carId, charge_pile_num: pileNum })
+  await refreshDriverState()
+  state.driver.message = `${pileNum} 已开始充电`
 })
 
-const endChargingLegacy = withLoading(async () => {
+const endCharging = withLoading(async () => {
   await chargingApi.endCharging({
     car_id: state.driver.carId,
     charging_pile_num: state.driver.pileId,
-    charged_amount: state.driver.amount,
   })
   state.driver.step = 'finished'
   state.driver.progress = 100
   state.driver.remainingMinutes = 0
-  state.driver.chargedKwh = state.driver.amount
-  state.driver.message = '充电已完成，正式账单已生成'
+  state.driver.message = '充电已结束，账单已生成'
+  await refreshDriverState()
   await loadBills()
-  await loadAdminSnapshot()
-})
-
-const endChargingLegacyChargeEnd = withLoading(async () => {
-  const chargingState = await chargingApi.queryChargingState({ car_id: state.driver.carId })
-  applyChargingState(chargingState.data)
-
-  const payload = {
-    car_id: state.driver.carId,
-    charging_pile_num: state.driver.pileId,
-  }
-  if (state.driver.chargedKwh > 0) {
-    payload.charged_amount = state.driver.chargedKwh
-  }
-
-  await chargingApi.endCharging(payload)
-  state.driver.step = 'finished'
-  state.driver.remainingMinutes = 0
-  state.driver.progress = Math.min(100, Math.round((state.driver.chargedKwh / state.driver.amount) * 100))
-  state.driver.message = '充电已提前结束，账单按实际已充电量生成'
-  await loadBills()
-  await loadAdminSnapshot()
-})
-
-const endCharging = withLoading(async () => {
-  await cancelRequest()
 })
 
 const loadBills = withLoading(async () => {
-  let billOrders = []
-  let requestOrders = []
-  try {
-    const result = await chargingApi.requestBill({
-      car_id: state.driver.carId,
-      date: today(),
-    })
-    billOrders = result.data.map(mapBillToOrderForList)
-  } catch {
-    billOrders = []
-  }
-  try {
-    const result = await chargingApi.requestHistory({ car_id: state.driver.carId })
-    requestOrders = result.data
-      .filter((request) => request.state !== 'FINISHED')
-      .map(mapRequestToOrder)
-  } catch {
-    requestOrders = []
-  }
-  const chargingOrder = requestOrders.find((order) => order.statusKey === 'charging')
-  if (chargingOrder) {
-    try {
-      const result = await chargingApi.queryChargingState({ car_id: state.driver.carId })
-      applyChargingState(result.data)
-      applyChargingFeesToOrder(chargingOrder, result.data)
-    } catch {
-      // Keep the request-history row even if the charging-state poll races with completion.
-    }
-  }
-  const merged = [
-    ...state.cancelledOrders,
-    ...requestOrders.filter((order) => !billOrders.some((bill) => bill.requestId === order.id)),
-    ...billOrders.filter((order) => !state.cancelledOrders.some((cancelled) => cancelled.id === order.id)),
-  ]
-  state.orders = merged.filter((order, index) => merged.findIndex((item) => item.id === order.id) === index)
+  const result = await chargingApi.requestHistory({ car_id: state.driver.carId })
+  state.orders = mapHistoryToOrders(result.data.requests ?? [])
 })
 
-const loadBillDetail = withLoading(async (billId) => {
-  return chargingApi.requestDetailedList({ bill_id: billId })
+// ---------------- 管理端 ----------------
+
+const loadAdminSnapshot = withLoading(async () => {
+  await Promise.all(
+    state.piles.map(async (pile) => {
+      try {
+        const result = await chargingApi.queryPileState({ pile_id: pile.id })
+        applyPileState(pile, result.data)
+      } catch {
+        // a pile may be retired from config; keep its last known row
+      }
+      try {
+        const queue = await chargingApi.queryQueueState({ queue_list: pile.id })
+        pile.queueCars = (queue.data.cars ?? []).map((car) => car.car_id ?? car.car_Id).filter(Boolean)
+      } catch {
+        pile.queueCars = []
+      }
+    }),
+  )
+  await loadWaitingArea()
+  const faults = await chargingApi.queryFaultAlert()
+  state.faults = sortFaults((faults.data.faults ?? []).map(mapFaultRecord))
+  syncSelectedFault()
+})
+
+async function loadWaitingArea() {
+  const next = { fast: [], slow: [] }
+  try {
+    const fast = await chargingApi.queryQueueState({ queue_list: 'FAST' })
+    next.fast = (fast.data.cars ?? []).map(mapWaitingCar)
+  } catch {
+    // empty waiting area is fine
+  }
+  try {
+    const slow = await chargingApi.queryQueueState({ queue_list: 'SLOW' })
+    next.slow = (slow.data.cars ?? []).map(mapWaitingCar)
+  } catch {
+    // empty waiting area is fine
+  }
+  state.waitingArea = next
+}
+
+const loadAllDetails = withLoading(async () => {
+  const result = await chargingApi.requestAllDetailedList({ admin_id: 'admin' })
+  state.allDetails = (result.data.details ?? []).map(mapDetailRecord)
+})
+
+const loadPileQueue = withLoading(async (pileId) => {
+  const result = await chargingApi.queryQueueState({ queue_list: pileId })
+  state.pileQueue = result.data.cars ?? []
 })
 
 const setPileStatus = withLoading(async (pile, status) => {
@@ -578,136 +495,113 @@ const updatePileQueueCapacity = withLoading(async (pile, queueCapacity) => {
 })
 
 const savePricing = withLoading(async () => {
-  await chargingApi.setParameters({
-    peak_price: state.pricing.peak,
-    normal_price: state.pricing.normal,
-    valley_price: state.pricing.valley,
-    fast_service_rate: state.pricing.fastService,
-    slow_service_rate: state.pricing.slowService,
+  const result = await chargingApi.setParameters({
+    fast_charging_pile_num: Number(state.params.fastPileNum),
+    trickle_charging_pile_num: Number(state.params.slowPileNum),
+    waiting_area_capacity: Number(state.params.waitingAreaSize),
+    charging_queue_length: Number(state.params.queueLen),
+    peak_price: Number(state.params.peak),
+    normal_price: Number(state.params.normal),
+    valley_price: Number(state.params.valley),
+    service_fee_rate: Number(state.params.service),
   })
+  const rule = result.data?.pricing_rule
+  if (rule) {
+    state.params.peak = rule.peak_price
+    state.params.normal = rule.normal_price
+    state.params.valley = rule.valley_price
+    state.params.service = rule.service_fee_rate
+  }
+  state.driver.message = '系统参数已保存'
 })
 
-const confirmFaultLegacy = withLoading(async (strategy = '优先级调度') => {
-  if (!state.fault?.pileId) return
-  const result = await chargingApi.faultPriorityReschedule({
-    pile_id: state.fault.pileId,
-    strategy: '优先级调度',
-  })
-  const fault = result.data.fault
-  state.fault.handled = fault.handled
-  state.fault.waitingCarStatus = fault.waiting_car_status
-  state.dispatchResults = result.data.reschedule_result.map((item) => ({
+function applyRedispatch(cars, fromPile, strategy) {
+  state.dispatchResults = (cars ?? []).map((item) => ({
     carId: item.car_id,
-    fromPile: state.fault.pileId,
-    toPile: item.pile_id,
-    strategy: '优先级调度',
-    result: '已重新分配',
-  }))
-  await loadAdminSnapshot()
-})
-
-const confirmFault = withLoading(async (strategy = '优先级调度') => {
-  if (!state.fault?.pileId) return
-  const result = await chargingApi.faultPriorityReschedule({
-    pile_id: state.fault.pileId,
-    strategy,
-  })
-  const fault = result.data.fault
-  state.fault.handled = fault.handled
-  state.fault.waitingCarStatus = fault.waiting_car_status
-  state.dispatchResults = result.data.reschedule_result.map((item) => ({
-    carId: item.car_id,
-    fromPile: state.fault.pileId,
-    toPile: item.pile_id,
+    fromPile,
+    toPile: item.target_pile_id,
     strategy,
     result: '已重新分配',
   }))
-  await loadAdminSnapshot()
-})
+}
 
 const reschedule = withLoading(async (strategy) => {
-  await confirmFault(strategy)
-  state.dispatchResults.forEach((item) => {
-    item.strategy = strategy
+  if (!state.fault?.pileId) return
+  const result = await chargingApi.faultPriorityReschedule({
+    pile_id: state.fault.pileId,
+    strategy,
   })
+  applyRedispatch(result.data.redispatched_cars, result.data.pile_id, result.data.strategy ?? strategy)
+  await loadAdminSnapshot()
 })
 
 const recoverPile = withLoading(async () => {
   if (!state.fault?.pileId) return
-  await chargingApi.recoverFaultPile({ pile_id: state.fault.pileId })
-  state.fault.handled = true
-  state.fault.waitingCarStatus = '已恢复候选集合'
+  const result = await chargingApi.recoverFaultPile({ pile_id: state.fault.pileId })
+  applyRedispatch(result.data.redispatched_cars, result.data.pile_id, '恢复调度')
   await loadAdminSnapshot()
 })
 
 const loadReport = withLoading(async () => {
   const result = await chargingApi.requestStatisticsReport({
-    admin_id: 'admin',
-    start_date: today(),
-    end_date: today(),
+    start_date: state.reportRange.start,
+    end_date: state.reportRange.end,
   })
   state.report = result.data
 })
 
-const login = withLoading(async ({ phone, name, carId, password }) => {
+// ---------------- 账户 ----------------
+
+const login = withLoading(async ({ carId, password }) => {
   const result = await chargingApi.login({ car_id: carId, password })
   state.user.isLoggedIn = true
-  state.user.name = result.data.username || name || '车主用户'
-  state.user.phone = phone
+  state.user.name = result.data.username || '车主用户'
   state.user.carId = result.data.car_id
   state.user.batteryCapacity = result.data.battery_capacity
   state.driver.carId = result.data.car_id
   state.driver.batteryCapacity = result.data.battery_capacity
+  await loadBills()
 })
 
-const register = withLoading(async ({ phone, name, carId, plateNo, batteryCapacity, password }) => {
+const register = withLoading(async ({ name, carId, batteryCapacity, password }) => {
   await chargingApi.createAccount({
     username: name,
     battery_capacity: Number(batteryCapacity),
     car_id: carId,
     password,
   })
-  await chargingApi.setPassword({ car_id: carId, password })
-  state.user.isLoggedIn = true
-  state.user.name = name || '新车主'
-  state.user.phone = phone
-  state.user.carId = carId
-  state.user.plateNo = plateNo
-  state.user.batteryCapacity = Number(batteryCapacity)
-  state.driver.carId = carId
-  state.driver.batteryCapacity = Number(batteryCapacity)
+  await login({ carId, password })
 })
 
 function logout() {
   state.user.isLoggedIn = false
   state.user.name = '未登录用户'
-  state.user.phone = ''
 }
 
 export function useChargingStore() {
   return {
     state,
-    fee,
     activeFaults,
     driverSteps,
     statusMeta,
     submitRequest,
     updateDriverMode,
+    modifyAmount,
     cancelRequest,
     startCharging,
     endCharging,
     loadBills,
-    loadBillDetail,
     refreshDriverState,
     setPileStatus,
     reportPileFault,
     updatePileQueueCapacity,
     savePricing,
-    confirmFault,
     reschedule,
     recoverPile,
     selectFault,
     loadAdminSnapshot,
+    loadPileQueue,
+    loadAllDetails,
     loadReport,
     login,
     register,

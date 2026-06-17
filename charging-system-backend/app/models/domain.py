@@ -115,6 +115,7 @@ class FaultRecord:
     waiting_car_status: str
     handled: bool = False
     recovery_result: str = ""
+    recover_time: datetime | None = None
 
 
 @dataclass

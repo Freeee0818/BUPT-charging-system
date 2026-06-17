@@ -16,11 +16,47 @@ class PileService:
         return ok({"pile_id": pile_id, "state": pile.state}, "上电成功")
 
     def set_parameters(self, **params):
-        if any(value < 0 for value in params.values()):
+        peak = params.get("peak_price")
+        normal = params.get("normal_price")
+        valley = params.get("valley_price")
+        if None in (peak, normal, valley) or peak <= 0 or normal <= 0 or valley <= 0:
             return fail("计费参数非法")
-        store.config = SystemConfig(**params)
+
+        service_fee_rate = params.get("service_fee_rate")
+        fast_rate = params.get("fast_service_rate")
+        slow_rate = params.get("slow_service_rate")
+        if fast_rate is None:
+            fast_rate = service_fee_rate if service_fee_rate is not None else store.config.fast_service_rate
+        if slow_rate is None:
+            slow_rate = service_fee_rate if service_fee_rate is not None else store.config.slow_service_rate
+        if fast_rate < 0 or slow_rate < 0:
+            return fail("计费参数非法")
+
+        store.config = SystemConfig(
+            peak_price=peak,
+            normal_price=normal,
+            valley_price=valley,
+            fast_service_rate=fast_rate,
+            slow_service_rate=slow_rate,
+        )
         store.save()
-        return ok({"config": params}, "参数保存并刷新成功")
+        return ok(
+            {
+                "fast_charging_pile_num": params.get("fast_charging_pile_num"),
+                "trickle_charging_pile_num": params.get("trickle_charging_pile_num"),
+                "waiting_area_capacity": params.get("waiting_area_capacity"),
+                "charging_queue_length": params.get("charging_queue_length"),
+                "pricing_rule": {
+                    "peak_price": peak,
+                    "normal_price": normal,
+                    "valley_price": valley,
+                    "fast_service_rate": fast_rate,
+                    "slow_service_rate": slow_rate,
+                    "service_fee_rate": service_fee_rate if service_fee_rate is not None else fast_rate,
+                },
+            },
+            "参数保存并刷新成功",
+        )
 
     def set_queue_capacity(self, pile_id: str, queue_capacity: int):
         pile = store.piles.get(pile_id)
@@ -68,16 +104,22 @@ class PileService:
         pile = store.piles.get(pile_id)
         if not pile:
             return fail("充电桩状态数据不存在")
+        queue = store.pile_queues.get(pile_id, [])
         return ok(
             {
                 "pile_id": pile.pile_id,
+                "working_state": pile.state,
                 "workingState": pile.state,
                 "queue_capacity": pile.queue_capacity,
+                "total_charge_num": pile.total_charge_num,
+                "total_charge_time": round(pile.total_charge_time, 2),
+                "total_capacity": round(pile.total_capacity, 2),
                 "TotalChargeNum": pile.total_charge_num,
                 "TotalChargeTime": round(pile.total_charge_time, 2),
                 "TotalCapacity": round(pile.total_capacity, 2),
                 "current_car_id": pile.current_car_id,
-                "queue": store.pile_queues[pile_id],
+                "queue_length": len(queue),
+                "queue": queue,
                 "last_report_time": iso(pile.last_report_time),
             },
             "充电桩状态查询成功",

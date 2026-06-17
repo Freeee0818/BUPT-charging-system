@@ -77,12 +77,17 @@ class SetParametersDTO(BaseModel):
     peak_price: float = Field(gt=0)
     normal_price: float = Field(gt=0)
     valley_price: float = Field(gt=0)
-    fast_service_rate: float = Field(ge=0)
-    slow_service_rate: float = Field(ge=0)
+    fast_service_rate: float | None = Field(default=None, ge=0)
+    slow_service_rate: float | None = Field(default=None, ge=0)
+    service_fee_rate: float | None = Field(default=None, ge=0)
+    fast_charging_pile_num: int | None = Field(default=None, ge=0)
+    trickle_charging_pile_num: int | None = Field(default=None, ge=0)
+    waiting_area_capacity: int | None = Field(default=None, ge=0)
+    charging_queue_length: int | None = Field(default=None, ge=0)
 
 
 class AdminDTO(BaseModel):
-    admin_id: str
+    admin_id: str | None = None
 
 
 class QueryPileStateDTO(BaseModel):
@@ -99,6 +104,6 @@ class FaultScheduleDTO(BaseModel):
 
 
 class StatisticsReportDTO(BaseModel):
-    admin_id: str
+    admin_id: str | None = None
     start_date: str
     end_date: str

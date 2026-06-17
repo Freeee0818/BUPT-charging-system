@@ -1,5 +1,7 @@
 import json
 import os
+import time
+import uuid
 from dataclasses import asdict, fields, is_dataclass
 from datetime import datetime
 from enum import Enum
@@ -45,11 +47,11 @@ class JsonStore:
         }
         self.pile_queues: dict[str, list[str]] = {}
         self.piles: dict[str, ChargingPile] = {
-            "F01": ChargingPile("F01", ChargeMode.FAST, 60, PileState.RUNNING),
-            "F02": ChargingPile("F02", ChargeMode.FAST, 60, PileState.RUNNING),
-            "F03": ChargingPile("F03", ChargeMode.FAST, 60, PileState.RUNNING),
-            "S01": ChargingPile("S01", ChargeMode.SLOW, 7, PileState.RUNNING),
-            "S02": ChargingPile("S02", ChargeMode.SLOW, 7, PileState.RUNNING),
+            "F01": ChargingPile("F01", ChargeMode.FAST, 30, PileState.RUNNING),
+            "F02": ChargingPile("F02", ChargeMode.FAST, 30, PileState.RUNNING),
+            "T01": ChargingPile("T01", ChargeMode.SLOW, 10, PileState.RUNNING),
+            "T02": ChargingPile("T02", ChargeMode.SLOW, 10, PileState.RUNNING),
+            "T03": ChargingPile("T03", ChargeMode.SLOW, 10, PileState.RUNNING),
         }
         for pile_id in self.piles:
             self.pile_queues[pile_id] = []
@@ -57,17 +59,39 @@ class JsonStore:
         for index in range(1025, 1035):
             car_id = f"EV-{index}"
             self.cars[car_id] = Car(car_id, f"演示车主{index}", 60, "1")
+        demo_owners = {
+            "EV-1001": ("车主赵", 60),
+            "EV-1002": ("车主钱", 75),
+            "EV-1003": ("车主孙", 50),
+            "EV-1004": ("车主李", 80),
+            "EV-1005": ("车主周", 100),
+            "EV-1006": ("车主吴", 64),
+        }
+        for car_id, (username, capacity) in demo_owners.items():
+            self.cars[car_id] = Car(car_id, username, capacity, "1")
         if persist:
             self.save()
 
     def save(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        tmp_path = self.path.with_suffix(".tmp")
+        # Unique tmp name per call so concurrent saves (admin polling + sim ticks
+        # in the FastAPI threadpool) don't race on a shared temp file / atomic replace.
+        tmp_path = self.path.with_suffix(f".{os.getpid()}.{uuid.uuid4().hex}.tmp")
         tmp_path.write_text(
             json.dumps(self.to_snapshot(), ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        tmp_path.replace(self.path)
+        last_error: OSError | None = None
+        for _ in range(5):
+            try:
+                os.replace(tmp_path, self.path)
+                return
+            except PermissionError as error:  # Windows: target briefly locked by a concurrent replace
+                last_error = error
+                time.sleep(0.02)
+        tmp_path.unlink(missing_ok=True)
+        if last_error is not None:
+            raise last_error
 
     def load(self):
         snapshot = json.loads(self.path.read_text(encoding="utf-8"))
@@ -183,10 +207,12 @@ class JsonStore:
                 queue.remove(request_id)
 
     def add_fault_for_pile(self, pile_id: str, affected_cars: list[str]) -> FaultRecord:
+        from app.services import clock
+
         fault = FaultRecord(
             fault_id=new_id("FAULT"),
             pile_id=pile_id,
-            fault_time=datetime.now(),
+            fault_time=clock.now(),
             affected_cars=affected_cars,
             charging_car_status="故障中断" if affected_cars else "无",
             waiting_car_status="待重新调度",

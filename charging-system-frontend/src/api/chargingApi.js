@@ -1,29 +1,32 @@
-import { get, post } from './http'
+import { post } from './http'
 
+// 仅保留需求功能用到的接口，路由/字段严格对齐后端接口文档。
 export const chargingApi = {
-  resetDemo: () => post('/dev/reset'),
+  // 账户
   login: (payload) => post('/auth/login', payload),
-  profile: (carId) => get(`/auth/profile/${encodeURIComponent(carId)}`),
   createAccount: (payload) => post('/auth/createNewAccount', payload),
-  setPassword: (payload) => post('/auth/set_pwd', payload),
+  // 车主充电请求
   submitRequest: (payload) => post('/charging/E_chargingRequest', payload),
   modifyAmount: (payload) => post('/charging/Modify_Amount', payload),
   modifyMode: (payload) => post('/charging/Modify_Mode', payload),
   cancelRequest: (payload) => post('/charging/Cancel_ChargingRequest', payload),
   requestHistory: (payload) => post('/charging/Request_History', payload),
-  queryCarState: (payload) => post('/queue/Query_Car_State', payload),
-  queryQueueState: (payload) => post('/queue/Query_QueueState', payload),
   startCharging: (payload) => post('/charging/Start_Charging', payload),
   queryChargingState: (payload) => post('/charging/Query_Charging_State', payload),
   endCharging: (payload) => post('/charging/End_Charging', payload),
-  requestBill: (payload) => post('/bill/Request_Bill', payload),
-  requestDetailedList: (payload) => post('/bill/Request_DetailedList', payload),
+  // 排队
+  queryCarState: (payload) => post('/queue/Query_Car_State', payload),
+  queryQueueState: (payload) => post('/queue/Query_QueueState', payload),
+  // 账单 / 详单
+  requestAllDetailedList: (payload = {}) => post('/bill/Request_AllDetailedList', payload),
+  // 充电桩管理
   powerOn: (payload) => post('/pile/powerOn', payload),
   setParameters: (payload) => post('/pile/setParameters', payload),
   setQueueCapacity: (payload) => post('/pile/setQueueCapacity', payload),
   startChargingPile: (payload) => post('/pile/Start_ChargingPile', payload),
   powerOff: (payload) => post('/pile/powerOff', payload),
-  queryFaultAlert: (payload) => post('/monitor/Query_FaultAlert', payload),
+  // 监控 / 故障 / 统计
+  queryFaultAlert: () => post('/monitor/Query_FaultAlert'),
   queryPileState: (payload) => post('/monitor/Query_PileState', payload),
   reportFault: (payload) => post('/monitor/Report_Fault', payload),
   faultPriorityReschedule: (payload) => post('/monitor/Fault_Priority_Reschedule', payload),

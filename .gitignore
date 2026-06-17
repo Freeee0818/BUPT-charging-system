@@ -18,6 +18,9 @@ env/
 # Runtime state and logs
 logs/
 *.log
+test-results/
+playwright-report/
+coverage/
 
 # Local tools and archives
 tools/node-*/

@@ -1161,3 +1161,243 @@ tbody tr.active-row {
     justify-self: center;
   }
 }
+
+/* ---------- 管理端小组件 ---------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kpi-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid #dce5ef;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.kpi-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: #0a63f6;
+  background: #eaf2ff;
+}
+
+.kpi-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kpi-label {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.kpi-value {
+  color: #1d2d44;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.kpi-tile.teal .kpi-icon {
+  color: #008f88;
+  background: #e2f6f3;
+}
+
+.kpi-tile.blue .kpi-icon {
+  color: #0a63f6;
+  background: #eaf2ff;
+}
+
+.kpi-tile.amber .kpi-icon {
+  color: #b45309;
+  background: #fef3e2;
+}
+
+.kpi-tile.violet .kpi-icon {
+  color: #6d28d9;
+  background: #f1ecfe;
+}
+
+.kpi-tile.rose .kpi-icon {
+  color: #e11d48;
+  background: #ffe8ec;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.car-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  color: #0a63f6;
+  background: #eaf2ff;
+  border: 1px solid #c9dcff;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.car-chip small {
+  color: #64748b;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.car-chip.mini {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.car-chip.current {
+  color: #059669;
+  background: #e6f8ee;
+  border-color: #b6e6c9;
+}
+
+.queue-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.queue-count {
+  font-weight: 800;
+  color: #1d2d44;
+}
+
+.muted {
+  color: #94a3b8;
+}
+
+.waiting-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.waiting-group header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.waiting-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.waiting-tag.fast {
+  color: #0a63f6;
+  background: #eaf2ff;
+}
+
+.waiting-tag.slow {
+  color: #008f88;
+  background: #e2f6f3;
+}
+
+.waiting-count {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.empty-state.mini {
+  padding: 10px;
+  font-size: 13px;
+}
+
+.tariff-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.tariff-badge.peak {
+  color: #e11d48;
+  background: #ffe8ec;
+}
+
+.tariff-badge.normal {
+  color: #64748b;
+  background: #eef2f7;
+}
+
+.tariff-badge.valley {
+  color: #0a63f6;
+  background: #eaf2ff;
+}
+
+.time-range {
+  color: #64748b;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.usage-meter {
+  margin-top: 14px;
+}
+
+.usage-meter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.meter-track {
+  height: 8px;
+  background: #eef2f7;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0a63f6, #008f88);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+@media (max-width: 1080px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
