@@ -37,6 +37,7 @@ DISPATCH_DESCRIPTIONS = {
     "SINGLE_MODE_BATCH_SHORTEST": "同模式批量最短调度：同一充电模式内批量叫号，并选择预计完成时间最短的同类型充电桩。",
     "GLOBAL_BATCH_SHORTEST": "全站批量最短调度：全站等待车辆批量叫号，并选择预计完成时间最短的同类型充电桩。",
 }
+TARIFF_BY_PERIOD = {"峰时段": "PEAK", "平时段": "NORMAL", "谷时段": "VALLEY"}
 _dispatch_mode = "DEFAULT"
 _dispatch_effective_from = iso(clock.now())
 _default_dispatch_waiting = scheduler.dispatch_waiting
@@ -190,6 +191,18 @@ def _bill_payload(bill) -> dict[str, Any]:
 
 def _detail_id_for_bill(bill_id: str) -> str:
     return next((detail.detail_id for detail in store.details.values() if detail.bill_id == bill_id), bill_id)
+
+
+def _augment_detail(detail: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(detail, dict):
+        return detail
+    period_name = detail.get("period_name", "")
+    return {
+        **detail,
+        "charge_amount": detail.get("charge_amount", detail.get("charged_amount", 0)),
+        "subtotal_fee": detail.get("subtotal_fee", detail.get("subtotal", 0)),
+        "tariff_type": detail.get("tariff_type", TARIFF_BY_PERIOD.get(period_name, "NORMAL")),
+    }
 
 
 def _charge_duration_hours(bill) -> float:
@@ -371,6 +384,8 @@ def _transform_data(path: str, data: Any, request_payload: Any) -> Any:
         if path == "/bill/Request_Bill" and isinstance(data, list):
             bills = [_augment_bill(item) for item in data]
             return _daily_bill_payload(bills)
+        if path == "/bill/Request_DetailedList" and isinstance(data, list):
+            return {"details": [_augment_detail(item) for item in data]}
         return data
 
     if path == "/dev/state":
@@ -415,6 +430,10 @@ def _transform_data(path: str, data: Any, request_payload: Any) -> Any:
     if path == "/bill/Request_Bill":
         bills = [_augment_bill(item) for item in data.get("bills", [])] if "bills" in data else [_augment_bill(data)]
         return _daily_bill_payload(bills)
+
+    if path == "/bill/Request_DetailedList":
+        details = data.get("details", [])
+        return {**data, "details": [_augment_detail(item) for item in details]}
 
     if path in {"/monitor/Query_FaultAlert", "/monitor/Report_Fault", "/monitor/Fault_Priority_Reschedule"}:
         faults = [_normalize_fault(item) for item in data.get("faults", [])]

@@ -66,6 +66,27 @@ def test_frontend_adapter_bill_response_exposes_frontend_aliases():
     assert bill["bills"][0]["bill_id"] == bill["bill_id"]
 
 
+def test_frontend_adapter_detailed_list_wraps_details_for_frontend():
+    client.post("/dev/sim/set", json={"time": "2026-06-17 08:00:00"})
+    client.post(
+        "/charging/E_chargingRequest",
+        json={"car_id": "EV-1024", "request_amount": 10, "request_mode": "FAST"},
+    )
+    client.post("/charging/Start_Charging", json={"car_id": "EV-1024", "charge_pile_num": "F01"})
+    client.post("/dev/sim/advance", json={"minutes": 30})
+    bill = client.post("/bill/Request_Bill", json={"car_id": "EV-1024", "date": "2026-06-17"}).json()["data"]
+
+    response = client.post("/bill/Request_DetailedList", json={"bill_id": bill["bill_id"]})
+
+    assert response.status_code == 200
+    details = response.json()["data"]["details"]
+    assert details
+    assert details[0]["bill_id"] == bill["bill_id"]
+    assert "charge_amount" in details[0]
+    assert "subtotal_fee" in details[0]
+    assert "tariff_type" in details[0]
+
+
 def test_frontend_adapter_report_response_exposes_fee_aliases():
     response = client.post(
         "/monitor/Request_StatisticsReport",
