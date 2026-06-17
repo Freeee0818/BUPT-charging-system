@@ -12,6 +12,8 @@ python -m venv .venv
 .\.venv\Scripts\python -m uvicorn app.main:app --reload --port 8000
 ```
 
+如需直接适配其他前端，请改用中转兼容层启动：`.\.venv\Scripts\python -m uvicorn app.frontend_adapter:app --reload --port 8000`。
+
 ## Apifox
 
 启动后端后，在 Apifox 导入：
